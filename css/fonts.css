@@ -1,0 +1,66 @@
+@font-face {
+  font-family: 'Meowk Hand';
+  src: url('../fonts/meowk-hand.woff2') format('woff2'),
+       url('../fonts/meowk-hand.woff') format('woff'),
+       url('../fonts/meowk-hand.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Meowk Neat';
+  src: url('../fonts/meowk-neat.woff2') format('woff2'),
+       url('../fonts/meowk-neat.woff') format('woff'),
+       url('../fonts/meowk-neat.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Meowk Clean';
+  src: url('../fonts/meowk-clean.woff2') format('woff2'),
+       url('../fonts/meowk-clean.woff') format('woff'),
+       url('../fonts/meowk-clean.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Meowk Friendly';
+  src: url('../fonts/meowk-friendly.woff2') format('woff2'),
+       url('../fonts/meowk-friendly.woff') format('woff'),
+       url('../fonts/meowk-friendly.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Meowk Gothic';
+  src: url('../fonts/meowk-gothic.woff2') format('woff2'),
+       url('../fonts/meowk-gothic.woff') format('woff'),
+       url('../fonts/meowk-gothic.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Meowk Trebuchet';
+  src: url('../fonts/meowk-trebuchet.woff2') format('woff2'),
+       url('../fonts/meowk-trebuchet.woff') format('woff'),
+       url('../fonts/meowk-trebuchet.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+html[data-font="hand"] { --font-display: 'Meowk Hand', 'Meowk Neat', sans-serif; }
+html[data-font="neat"] { --font-display: 'Meowk Neat', sans-serif; }
+html[data-font="clean"] { --font-display: 'Meowk Clean', sans-serif; }
+html[data-font="friendly"] { --font-display: 'Meowk Friendly', sans-serif; }
+html[data-font="gothic"] { --font-display: 'Meowk Gothic', sans-serif; }
+html[data-font="trebuchet"] { --font-display: 'Meowk Trebuchet', sans-serif; }

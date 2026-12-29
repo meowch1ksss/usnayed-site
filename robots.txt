@@ -1,7 +1,19 @@
 User-agent: *
 Allow: /
-Disallow: /admin.html
+Disallow: /admin
+Disallow: /admin-full.html
 Disallow: /cart.html
 Disallow: /checkout.html
+Disallow: /orders.html
+Disallow: /favorites.html
+Disallow: /profile.html
+Disallow: /org-account.html
+Disallow: /maintenance.html
+Disallow: /403.html
+Disallow: /404.html
+Disallow: /500.html
+Disallow: /*?search=
+Disallow: /docs/
 
 Sitemap: https://usnayed-site.pages.dev/sitemap.xml
+Host: usnayed-site.pages.dev

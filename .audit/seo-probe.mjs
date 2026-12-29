@@ -1,0 +1,15 @@
+﻿import fs from 'node:fs';
+import vm from 'node:vm';
+const code = fs.readFileSync('js/data.js', 'utf8') + '\n;globalThis.__seoData = window.LUNCH_DATA;';
+const ctx = { window: {} };
+vm.createContext(ctx);
+vm.runInContext(code, ctx);
+const products = ctx.__seoData?.products || [];
+const cats = [...new Set(products.map(p => p.category))];
+console.log('products', products.length, 'cats', cats);
+console.log('unique ids', new Set(products.map(p => String(p.id))).size);
+const html = fs.readFileSync('index.html', 'utf8');
+const faqSection = html.slice(html.indexOf('id="faq"'), html.indexOf('</section>', html.indexOf('id="faq"')));
+const matches = [...faqSection.matchAll(/<button class="faq-question">([\s\S]*?)<\/button>[\s\S]*?<div class="faq-answer-content">([\s\S]*?)<\/div>/g)];
+console.log('faq matches', matches.length);
+for (const m of matches) console.log('-', m[1].replace(/<[^>]+>/g, '').trim(), '=>', m[2].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 60));

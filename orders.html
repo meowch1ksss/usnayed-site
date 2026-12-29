@@ -5,9 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Мои заказы — У нас обед</title>
 
+  <!-- seo:start -->
   <meta name="description" content="История заказов «У нас обед»: состав, суммы и статусы ваших обедов, повторный заказ в один клик.">
-  <link rel="canonical" href="https://usnayed-site.pages.dev/orders.html">
   <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://usnayed-site.pages.dev/orders.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="У нас обед">
   <meta property="og:locale" content="ru_RU">
@@ -22,27 +23,37 @@
   <meta name="twitter:title" content="Мои заказы — У нас обед">
   <meta name="twitter:description" content="История заказов «У нас обед»: состав, суммы и статусы ваших обедов, повторный заказ в один клик.">
   <meta name="twitter:image" content="https://usnayed-site.pages.dev/images/og-image.png">
-  <meta name="theme-color" content="#100b1c">
+  <meta name="theme-color" content="#120d0a">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+  <!-- seo:end -->
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Prata&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/sections.css">
   <link rel="stylesheet" href="css/orders.css">
   <link rel="stylesheet" href="css/mobile.css">
   <link rel="stylesheet" href="css/footer.css">
-  <script src="js/orders.js" defer></script>
   <script src="js/config.js" defer></script>
+  <script src="js/reorder.js" defer></script>
+  <script src="js/orders.js?v=2" defer></script>
   <script src="js/store.js" defer></script>
   <script src="js/data.js" defer></script>
-  <script src="js/ui/product-card.js" defer></script>
-  <script src="js/site.js" defer></script>
+  <script src="js/ui/product-card.js?v=3" defer></script>
+  <script src="js/site.js?v=4" defer></script>
+  <script src="js/doc-redirect.js?v=1" defer></script>
   <script src="js/search.js" defer></script>
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/warm.css">
+  <script src="js/prefs.js"></script>
+  <link rel="stylesheet" href="css/meowk-badge.css">
+  <link rel="stylesheet" href="css/atelier.css?v=10">
+  <link rel="stylesheet" href="css/confirm-refined.css?v=1">
 </head>
 <body>
   <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
@@ -89,14 +100,15 @@
 
   <main class="page-section page-shell" style="min-height: 70vh; padding-top: 40px; padding-bottom: 16px;">
     <div class="section-center" style="position: relative; margin-bottom: 20px;">
-      <span class="eyebrow section-pill">✦ ИСТОРИЯ ✦</span>
-      <h2>Мои заказы</h2>
-      <p class="section-subtitle">✦ ваши прошлые покупки ✦</p>
+      <span class="eyebrow section-pill">ИСТОРИЯ</span>
+      <h1>Мои заказы</h1>
+      <p class="section-subtitle">ваши прошлые покупки</p>
 
 
       <div id="clearOrdersWrapper" style="margin-top: 15px; display: flex; justify-content: center;">
-        <button id="clearOrdersBtn" class="button" style="background: rgba(255, 109, 120, 0.1); border: 1px solid rgba(255, 109, 120, 0.3); color: #ff6d78; padding: 10px 20px; font-size: 13px;">
-          🗑️ Очистить историю
+        <button id="clearOrdersBtn" class="button" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7"/><path d="m6.5 7 .8 11.2A2 2 0 0 0 9.3 20h5.4a2 2 0 0 0 2-1.8L17.5 7"/><path d="M10 11v5M14 11v5"/></svg>
+          <span>Очистить историю</span>
         </button>
       </div>
     </div>
@@ -198,12 +210,13 @@
       <p class="ft-copy">© 2026 ООО «У нас обед»</p>
       <a class="ft-policy" href="privacy.html">Политика конфиденциальности</a>
       <a class="ft-cookie" href="cookies.html">Cookie</a>
+      <a class="ft-license" href="licenses.html">Лицензии</a>
       
       <p class="ft-area">Доставка: Ростов-на-Дону · Аксай · Батайск</p>
       <button class="ft-up" type="button" data-scroll-top aria-label="Вернуться наверх">
         Наверх <span aria-hidden="true">↑</span>
       </button>
-      <a class="ft-made" href="index.html" aria-label="Сделано MEOWK">
+      <a class="ft-made" href="https://meowk.pages.dev" aria-label="Сделано MEOWK">
         <span>Made</span>
         <span class="ft-cat" aria-hidden="true">
           <svg viewBox="0 0 34 32">
@@ -230,7 +243,7 @@
   <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
   <div class="confirm-overlay" id="confirmOverlay">
     <div class="confirm-modal">
-      <div class="confirm-icon">🗑️</div>
+      <div class="confirm-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7"/><path d="m6.5 7 .8 11.2A2 2 0 0 0 9.3 20h5.4a2 2 0 0 0 2-1.8L17.5 7"/><path d="M10 11v5M14 11v5"/></svg></div>
       <h2>Очистить историю?</h2>
       <p>Все ваши прошлые заказы будут удалены из памяти. Это действие нельзя отменить.</p>
       <div class="confirm-actions">

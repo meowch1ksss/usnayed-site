@@ -7,6 +7,80 @@ document.addEventListener('DOMContentLoaded', () => {
   const currentUser = Store.getUser();
   const SAVE_PREFIX = 'checkout_saved_';
 
+  function applyCustomOption(dropdown, option) {
+    if (!dropdown || !option) return;
+    const selectedText = dropdown.querySelector('.selected-text');
+    const input = dropdown.querySelector('input[type="hidden"]');
+    if (input) input.value = option.dataset.value || '';
+    if (!selectedText) return;
+    const icon = option.querySelector('.pay-ico');
+    const label = option.querySelector('.pay-label');
+    if (icon && label) {
+      selectedText.innerHTML = icon.outerHTML + '<span class="pay-label">' + label.textContent + '</span>';
+    } else {
+      selectedText.textContent = option.textContent.trim();
+    }
+  }
+
+  const captchaCanvas = document.getElementById('checkoutCaptchaCanvas');
+  const captchaInput = document.getElementById('checkoutCaptcha');
+  let captchaCode = '';
+
+  function generateCheckoutCaptcha(clearInput = true) {
+    if (!captchaCanvas) return;
+    const ctx = captchaCanvas.getContext('2d');
+    const w = captchaCanvas.width;
+    const h = captchaCanvas.height;
+
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(0, 0, w, h);
+
+    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    captchaCode = '';
+    for (let i = 0; i < 5; i++) {
+      captchaCode += chars[Math.floor(Math.random() * chars.length)];
+    }
+
+    for (let i = 0; i < 90; i++) {
+      ctx.fillStyle = `rgba(${Math.random() * 100},${Math.random() * 100},${Math.random() * 100},${Math.random() * 0.5})`;
+      ctx.beginPath();
+      ctx.arc(Math.random() * w, Math.random() * h, Math.random() * 2, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    for (let i = 0; i < 4; i++) {
+      ctx.strokeStyle = `rgba(${Math.random() * 100},${Math.random() * 100},${Math.random() * 100}, 0.4)`;
+      ctx.lineWidth = Math.random() * 2 + 1;
+      ctx.beginPath();
+      ctx.moveTo(Math.random() * w, Math.random() * h);
+      ctx.bezierCurveTo(Math.random() * w, Math.random() * h, Math.random() * w, Math.random() * h, Math.random() * w, Math.random() * h);
+      ctx.stroke();
+    }
+
+    for (let i = 0; i < captchaCode.length; i++) {
+      ctx.save();
+      const x = 20 + i * 30 + (Math.random() * 10 - 5);
+      const y = 30 + (Math.random() * 10 - 5);
+      const angle = (Math.random() * 0.6) - 0.3;
+      ctx.translate(x, y);
+      ctx.rotate(angle);
+      ctx.font = `bold ${24 + Math.random() * 10}px 'Courier New', monospace`;
+      ctx.fillStyle = `rgb(${Math.random() * 80},${Math.random() * 80},${Math.random() * 80})`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(captchaCode[i], 0, 0);
+      ctx.restore();
+    }
+
+    if (clearInput && captchaInput) captchaInput.value = '';
+  }
+
+  if (captchaCanvas) {
+    captchaCanvas.addEventListener('click', () => generateCheckoutCaptcha());
+    generateCheckoutCaptcha();
+  }
+
   try {
     const tbody = document.getElementById('checkoutTableBody');
     const totalPriceEl = document.getElementById('checkoutTotalPrice');
@@ -18,8 +92,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function parseWeight(w) {
       if (!w) return 0;
-      const num = parseFloat(String(w).replace(/[^d.,]/g, '').replace(',', '.'));
-      return isNaN(num) ? 0 : num;
+      const text = String(w);
+      const numbers = text.match(/\d+(?:[.,]\d+)?/g);
+      if (!numbers) return 0;
+      const sum = numbers.reduce((acc, value) => acc + parseFloat(value.replace(',', '.')), 0);
+      return /кг|kg/i.test(text) ? sum * 1000 : sum;
     }
 
     if (!cart.length) {
@@ -44,9 +121,10 @@ document.addEventListener('DOMContentLoaded', () => {
       }).join('');
     }
 
-    let formattedWeight = totalWeightGrams >= 1000
-      ? `${(totalWeightGrams / 1000).toFixed(2)} кг`
-      : `${totalWeightGrams} г`;
+    const roundedWeight = Math.round(totalWeightGrams);
+    const formattedWeight = roundedWeight >= 1000
+      ? `${(roundedWeight / 1000).toFixed(2).replace('.', ',')} кг`
+      : `${roundedWeight} г`;
 
     if (totalPriceEl) totalPriceEl.textContent = `${totalSum} ₽`;
     if (totalPriceBottom) totalPriceBottom.textContent = `${totalSum} ₽`;
@@ -95,10 +173,7 @@ document.addEventListener('DOMContentLoaded', () => {
     options.forEach(option => {
       option.onclick = () => {
         const value = option.dataset.value;
-        const text = option.textContent.trim();
-
-        input.value = value;
-        if (selectedText) selectedText.textContent = text;
+        applyCustomOption(dropdown, option);
 
         options.forEach(o => o.classList.remove('selected'));
         option.classList.add('selected');
@@ -166,6 +241,23 @@ document.addEventListener('DOMContentLoaded', () => {
     console.error('Ошибка инициализации способов доставки:', e);
   }
 
+  function prefillJurFromOrgProfile() {
+    const org = typeof Store.getOrgProfile === 'function' ? Store.getOrgProfile() : null;
+    if (!org) return;
+    const fill = (name, value) => {
+      const field = form.elements[name];
+      if (field && value && !field.value.trim()) field.value = value;
+    };
+    fill('companyName', org.companyName);
+    fill('legalAddress', org.legalAddress);
+    fill('inn', org.inn);
+    fill('kpp', org.kpp);
+    fill('contactPerson', org.contactPerson);
+    fill('jurPhone', org.phone);
+    fill('jurEmail', org.email);
+    fill('address', org.deliveryAddress);
+  }
+
   try {
     const payerBtns = document.querySelectorAll('.payer-btn');
     const payerSwitch = document.querySelector('.payer-switch');
@@ -187,13 +279,13 @@ document.addEventListener('DOMContentLoaded', () => {
           if (payerSwitch) payerSwitch.classList.add('jur-active');
           if (fieldsPhys) fieldsPhys.classList.add('hidden');
           if (fieldsJur) fieldsJur.classList.remove('hidden');
+          prefillJurFromOrgProfile();
 
           paymentOptions.forEach(opt => {
             opt.style.display = (opt.dataset.value === 'bank') ? 'flex' : 'none';
           });
 
-          if (paymentInput) paymentInput.value = 'bank';
-          if (paymentTriggerText) paymentTriggerText.textContent = '🏦 Банковский перевод';
+          applyCustomOption(document.getElementById('paymentDropdown'), document.querySelector('#paymentDropdown .custom-option[data-value="bank"]'));
           if (paymentHint) paymentHint.textContent = 'Вы можете оплатить заказ в любом отделении Сбербанка...';
         } else {
           if (payerSwitch) payerSwitch.classList.remove('jur-active');
@@ -202,8 +294,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
           paymentOptions.forEach(opt => opt.style.display = 'flex');
 
-          if (paymentInput) paymentInput.value = 'cash';
-          if (paymentTriggerText) paymentTriggerText.textContent = '💵 Наличные курьеру';
+          applyCustomOption(document.getElementById('paymentDropdown'), document.querySelector('#paymentDropdown .custom-option[data-value="cash"]'));
           if (paymentHint) paymentHint.textContent = 'Оплата наличными при получении заказа курьеру.';
         }
       };
@@ -258,7 +349,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const inputs = form.querySelectorAll('input:not([type="hidden"]):not([type="submit"]), textarea');
 
     inputs.forEach(input => {
-      if (input.id === 'deliveryTimeInput') return;
+      if (input.id === 'deliveryTimeInput' || input.id === 'checkoutCaptcha') return;
 
       const savedValue = sessionStorage.getItem(`${SAVE_PREFIX}${input.name}`);
       if (savedValue) input.value = savedValue;
@@ -306,6 +397,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (!deliveryTime) return window.showToast && window.showToast('Выберите время доставки!', 'error');
     if (!cityValue) return window.showToast && window.showToast('Выберите город!', 'error');
+
+    if (captchaCanvas) {
+      const captchaValue = captchaInput ? captchaInput.value.trim().toUpperCase() : '';
+      if (captchaValue !== captchaCode) {
+        window.showToast && window.showToast('Неверный код с картинки', 'error');
+        generateCheckoutCaptcha();
+        if (captchaInput) captchaInput.focus();
+        return;
+      }
+    }
 
     let name = '', email = '', phone = '';
     let companyData = null;
@@ -379,6 +480,7 @@ document.addEventListener('DOMContentLoaded', () => {
     } catch (error) {
       console.error(error);
       if (window.showToast) window.showToast('Не удалось отправить заказ. Проверьте интернет.', 'error');
+      generateCheckoutCaptcha();
       submitBtn.innerHTML = originalText;
       submitBtn.disabled = false;
     }
@@ -411,10 +513,10 @@ document.addEventListener('DOMContentLoaded', () => {
         document.getElementById('cityInput').value = '';
         document.querySelectorAll('#cityDropdown .custom-option').forEach(o => o.classList.remove('selected'));
 
-        document.querySelector('#paymentDropdown .selected-text').textContent = '💵 Наличные курьеру';
-        document.getElementById('paymentInput').value = 'cash';
+        const cashOption = document.querySelector('#paymentDropdown .custom-option[data-value="cash"]');
+        applyCustomOption(document.getElementById('paymentDropdown'), cashOption);
         document.querySelectorAll('#paymentDropdown .custom-option').forEach(o => o.classList.remove('selected'));
-        document.querySelector('#paymentDropdown .custom-option[data-value="cash"]').classList.add('selected');
+        if (cashOption) cashOption.classList.add('selected');
 
         if (document.querySelector('#deliveryTimeInput')._flatpickr) {
           document.querySelector('#deliveryTimeInput')._flatpickr.clear();
@@ -422,6 +524,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         document.getElementById('deliveryServiceGroup').classList.add('hidden');
         document.querySelector('.payer-btn[data-type="phys"]').click();
+        generateCheckoutCaptcha();
       };
     }
   } catch(e) {

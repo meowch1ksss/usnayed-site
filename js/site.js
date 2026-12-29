@@ -87,6 +87,8 @@
 
         const url = new URL(link.href, location.href);
         if (url.origin !== location.origin) return;
+        const docFile = url.pathname.split('/').pop().toLowerCase();
+        if (docFile === 'privacy.html' || docFile === 'cookies.html' || docFile === 'licenses.html') return;
         if (url.pathname === location.pathname && url.hash) return;
 
         event.preventDefault();

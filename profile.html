@@ -5,9 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Профиль — У нас обед</title>
 
+  <!-- seo:start -->
   <meta name="description" content="Личный кабинет «У нас обед»: контактные данные, адреса доставки и настройки профиля.">
-  <link rel="canonical" href="https://usnayed-site.pages.dev/profile.html">
   <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://usnayed-site.pages.dev/profile.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="У нас обед">
   <meta property="og:locale" content="ru_RU">
@@ -22,15 +23,17 @@
   <meta name="twitter:title" content="Профиль — У нас обед">
   <meta name="twitter:description" content="Личный кабинет «У нас обед»: контактные данные, адреса доставки и настройки профиля.">
   <meta name="twitter:image" content="https://usnayed-site.pages.dev/images/og-image.png">
-  <meta name="theme-color" content="#100b1c">
+  <meta name="theme-color" content="#120d0a">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+  <!-- seo:end -->
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Prata&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/sections.css">
   <link rel="stylesheet" href="css/profile.css">
@@ -43,8 +46,15 @@
 
   <script src="js/config.js"></script>
   <script src="js/store.js"></script>
-  <script src="js/site.js" defer></script>
-  <script src="js/profile.js" defer></script>
+  <script src="js/site.js?v=4" defer></script>
+  <script src="js/doc-redirect.js?v=1" defer></script>
+  <script src="js/profile.js?v=2" defer></script>
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/warm.css">
+  <script src="js/prefs.js"></script>
+  <link rel="stylesheet" href="css/meowk-badge.css">
+  <link rel="stylesheet" href="css/atelier.css?v=10">
+  <link rel="stylesheet" href="css/profile-refined.css?v=2">
 </head>
 <body>
   <div class="ambient ambient-one" style="pointer-events: none;"></div>
@@ -79,9 +89,9 @@
 
   <main class="page-section page-shell" style="min-height: 70vh; padding-top: 40px; padding-bottom: 80px;">
     <div class="section-center">
-      <span class="eyebrow section-pill">✦ ЛИЧНЫЙ КАБИНЕТ ✦</span>
-      <h2>Профиль</h2>
-      <p class="section-subtitle">✦ ваши данные ✦</p>
+      <span class="eyebrow section-pill">ЛИЧНЫЙ КАБИНЕТ</span>
+      <h1>Профиль</h1>
+      <p class="section-subtitle">ваши данные</p>
     </div>
 
     <div class="profile-container">
@@ -89,14 +99,26 @@
 
       <div id="loginBox" class="auth-box">
         <h3>Вход</h3>
+        <p class="auth-lead">Войдите, чтобы видеть историю заказов, избранное и повторять любимые обеды в один клик.</p>
         <form id="loginForm" onsubmit="event.preventDefault();">
           <div class="input-group">
-            <label>Email или Логин</label>
-            <input type="text" id="loginEmail" required placeholder="mail@example.com">
+            <label for="loginEmail">Email или Логин</label>
+            <input type="text" id="loginEmail" autocomplete="username" required placeholder="mail@example.com">
           </div>
           <div class="input-group">
-            <label>Пароль</label>
-            <input type="password" id="loginPassword" required placeholder="••••••••">
+            <label for="loginPassword">Пароль</label>
+            <input type="password" id="loginPassword" autocomplete="current-password" required placeholder="••••••••">
+          </div>
+          <div class="input-group">
+            <label for="loginCaptcha">Код с картинки *</label>
+            <div class="captcha-wrapper">
+              <canvas id="loginCaptchaCanvas" width="200" height="60" style="border-radius: 8px; background: #fff; cursor: pointer;"></canvas>
+              <input type="text" id="loginCaptcha" required autocomplete="off">
+            </div>
+            <p class="captcha-hint">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>
+              Нажав на картинку, она поменяется
+            </p>
           </div>
           <button type="submit" class="button button-primary" style="width: 100%; margin-top: 10px;">Войти</button>
         </form>
@@ -114,6 +136,7 @@
 
       <div id="registerBox" class="auth-box hidden">
         <h3>Регистрация</h3>
+        <p class="auth-lead">Создайте аккаунт — сохраним ваши заказы, избранное и адреса доставки.</p>
         <form id="registerForm" onsubmit="event.preventDefault();">
           <div class="form-row">
             <div class="input-group"><label>Имя</label><input type="text" id="regFirstName" required></div>
@@ -130,6 +153,10 @@
               <canvas id="captchaCanvas" width="200" height="60" style="border-radius: 8px; background: #fff; cursor: pointer;"></canvas>
               <input type="text" id="regCaptcha" required autocomplete="off">
             </div>
+            <p class="captcha-hint">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>
+              Нажав на картинку, она поменяется
+            </p>
           </div>
           <button type="submit" class="button button-primary" style="width: 100%; margin-top: 15px;">Создать аккаунт</button>
         </form>
@@ -155,6 +182,7 @@
           <a href="cart.html" class="profile-link-card"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 2-1.6L21 8H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>Корзина</span></a>
           <a href="favorites.html" class="profile-link-card"><svg viewBox="0 0 24 24"><path d="M20.8 8.8c0 5-8.8 10-8.8 10s-8.8-5-8.8-10a4.7 4.7 0 0 1 8.8-2.3 4.7 4.7 0 0 1 8.8 2.3Z"/></svg><span>Избранное</span></a>
           <a href="orders.html" class="profile-link-card"><svg viewBox="0 0 24 24"><path d="M5 8h14l1 12H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg><span>Мои заказы</span></a>
+          <a href="org-account.html" class="profile-link-card"><svg viewBox="0 0 24 24"><path d="M4 20h16M6 20V8l6-4 6 4v12M9 12h2M13 12h2M9 16h2M13 16h2"/></svg><span>Кабинет юрлица</span></a>
         </div>
 
         <div style="display: flex; gap: 10px; margin-top: 20px;">
@@ -270,11 +298,12 @@
       <p class="ft-copy">© 2026 ООО «У нас обед»</p>
       <a class="ft-policy" href="privacy.html">Политика конфиденциальности</a>
       <a class="ft-cookie" href="cookies.html">Cookie</a>
+      <a class="ft-license" href="licenses.html">Лицензии</a>
             <p class="ft-area">Доставка: Ростов-на-Дону · Аксай · Батайск</p>
       <button class="ft-up" type="button" data-scroll-top aria-label="Вернуться наверх">
         Наверх <span aria-hidden="true">↑</span>
       </button>
-      <a class="ft-made" href="index.html" aria-label="Сделано MEOWK">
+      <a class="ft-made" href="https://meowk.pages.dev" aria-label="Сделано MEOWK">
         <span>Made</span>
         <span class="ft-cat" aria-hidden="true">
           <svg viewBox="0 0 34 32">

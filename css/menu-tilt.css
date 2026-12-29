@@ -1,0 +1,90 @@
+/* 3D-наклон карточек товаров в меню */
+@media (hover: hover) and (pointer: fine) {
+  .page-shell .product-card.product-card--tilt {
+    position: relative;
+    transform-style: preserve-3d;
+    will-change: transform;
+    transform: perspective(1100px) rotateX(var(--pc-rx, 0deg)) rotateY(var(--pc-ry, 0deg)) translateY(0);
+  }
+
+  .page-shell .product-card.product-card--tilt:hover {
+    transform:
+      perspective(1100px)
+      rotateX(var(--pc-rx, 0deg))
+      rotateY(var(--pc-ry, 0deg))
+      translateY(-7px)
+      scale(1.012);
+    transition:
+      transform .14s linear,
+      border-color .35s,
+      box-shadow .35s;
+    z-index: 2;
+  }
+
+  .page-shell .product-card.product-card--tilt.is-tilting {
+    transition:
+      transform .09s linear,
+      border-color .35s,
+      box-shadow .35s;
+  }
+
+  .page-shell .product-card.product-card--tilt:not(:hover):not(.is-tilting) {
+    transition:
+      transform .58s cubic-bezier(.22, .8, .2, 1),
+      border-color .35s,
+      box-shadow .35s;
+  }
+
+  .page-shell .product-card.product-card--tilt:active {
+    transition-duration: .18s;
+    transform:
+      perspective(1100px)
+      rotateX(var(--pc-rx, 0deg))
+      rotateY(var(--pc-ry, 0deg))
+      translateY(-2px)
+      scale(.995);
+  }
+
+  .page-shell .product-card__glare {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: block;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    background:
+      radial-gradient(
+        circle at var(--pc-gx, 50%) var(--pc-gy, 50%),
+        rgba(255, 243, 224, .20),
+        rgba(255, 243, 224, .05) 34%,
+        transparent 62%
+      );
+    mix-blend-mode: soft-light;
+    transition: opacity .28s ease;
+  }
+
+  .page-shell .product-card.product-card--tilt:hover .product-card__glare,
+  .page-shell .product-card.product-card--tilt.is-tilting .product-card__glare {
+    opacity: 1;
+  }
+
+  .page-shell .product-card.product-card--tilt .favorite-button,
+  .page-shell .product-card.product-card--tilt .add-cart,
+  .page-shell .product-card.product-card--tilt .qty-counter {
+    transform: translateZ(18px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-shell .product-card.product-card--tilt,
+  .page-shell .product-card.product-card--tilt:hover,
+  .page-shell .product-card.product-card--tilt:active {
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .page-shell .product-card__glare {
+    display: none;
+  }
+}

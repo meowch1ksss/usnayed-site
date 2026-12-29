@@ -4,6 +4,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const clearWrapper = document.getElementById('clearOrdersWrapper');
 
   const currentUser = Store.getUser();
+  const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => (
+    { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
+  ));
 
   if (!currentUser) {
     if (clearWrapper) clearWrapper.style.display = 'none';
@@ -50,30 +53,31 @@ document.addEventListener('DOMContentLoaded', () => {
 
       if (clearWrapper) clearWrapper.style.display = 'block';
 
-      list.innerHTML = orders.map(order => {
+      list.innerHTML = orders.map((order, index) => {
+        const items = Array.isArray(order.items) ? order.items : [];
         const date = new Date(order.date).toLocaleString('ru-RU', {
           day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit'
         });
 
-        const totalQty = order.items.reduce((sum, i) => sum + Number(i.qty), 0);
+        const totalQty = items.reduce((sum, i) => sum + Number(i.qty), 0);
 
-        const itemsHtml = order.items.map(i => `
+        const itemsHtml = items.map(i => `
           <div class="order-item-row">
-            <span class="order-item-name">${i.name}</span>
-            <span class="order-item-qty">${i.qty} шт.</span>
+            <span class="order-item-name">${esc(i.name)}</span>
+            <span class="order-item-qty">${Number(i.qty)} шт.</span>
             <span class="order-item-price">${Number(i.price) * Number(i.qty)} ₽</span>
           </div>
         `).join('');
 
         return `
-          <article class="user-order-card" id="order-${order.number}">
-            <div class="user-order-header" onclick="document.getElementById('order-${order.number}').classList.toggle('open')">
+          <article class="user-order-card" data-order-index="${index}">
+            <div class="user-order-header" role="button" tabindex="0" aria-expanded="false">
               <div class="user-order-title">
-                <h3><span class="user-order-num">Заказ №${order.number}</span><span class="user-order-status">выполнен</span></h3>
+                <h3><span class="user-order-num">Заказ №${esc(order.number)}</span><span class="user-order-status">выполнен</span></h3>
                 <span class="user-order-date">${date} · ${totalQty} шт.</span>
               </div>
               <div class="user-order-total">
-                ${order.total} ₽ <span class="arrow">▼</span>
+                ${esc(order.total)} ₽ <span class="arrow">▼</span>
               </div>
             </div>
 
@@ -86,10 +90,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 <div class="user-order-footer">
                   <div class="user-order-client">
-                    <strong>${order.name || 'Покупатель'}</strong> · ${order.city || 'Город не указан'}
+                    <strong>${esc(order.name || 'Покупатель')}</strong> · ${esc(order.city || 'Город не указан')}
                   </div>
-                  <button onclick='window.repeatOrder(${JSON.stringify(order).replace(/'/g, "&#39;")})' class="button button-quiet user-order-repeat">
-                    ↻ Повторить
+                  <button type="button" class="button button-quiet user-order-repeat" data-order-index="${index}">
+                    ↻ Повторить в один клик
                   </button>
                 </div>
               </div>
@@ -97,6 +101,29 @@ document.addEventListener('DOMContentLoaded', () => {
           </article>
         `;
       }).join('');
+
+      list.querySelectorAll('.user-order-header').forEach((header) => {
+        const card = header.closest('.user-order-card');
+        const toggle = () => {
+          const opened = card.classList.toggle('open');
+          header.setAttribute('aria-expanded', String(opened));
+        };
+        header.addEventListener('click', toggle);
+        header.addEventListener('keydown', (event) => {
+          if (event.key !== 'Enter' && event.key !== ' ') return;
+          event.preventDefault();
+          toggle();
+        });
+      });
+
+      list.querySelectorAll('.user-order-repeat').forEach((button) => {
+        button.addEventListener('click', (event) => {
+          event.stopPropagation();
+          const order = orders[Number(button.dataset.orderIndex)];
+          if (window.Reorder) window.Reorder.repeat(order);
+          else if (window.repeatOrder) window.repeatOrder(order);
+        });
+      });
 
     } catch (err) {
       console.error(err);
@@ -121,15 +148,6 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   }
-
-  window.repeatOrder = function(order) {
-    if (!order || !order.items) return;
-    const newCart = order.items.map(i => ({ id: i.id, qty: i.qty }));
-    Store.saveCart(newCart);
-
-    if (window.showToast) window.showToast('Заказ добавлен в корзину!', 'success');
-    setTimeout(() => location.href = 'cart.html', 500);
-  };
 
   loadOrders();
 });

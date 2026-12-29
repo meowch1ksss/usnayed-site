@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0e1018">
+<meta name="robots" content="noindex, nofollow">
+  <title>Admin Panel — MEOWK</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <style>
+    :root{
+      --bg:#0e1018; --side:#12141d; --panel:#161924; --panel2:#1c2030; --line:#242a3b;
+      --text:#e7eaf2; --mut:#8a90a2; --accent:#2f80ed; --green:#22c55e; --danger:#ff5d6c;
+    }
+    *{box-sizing:border-box;}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;font-size:14px;}
+    button{font-family:inherit;}
+    .ico{width:18px;height:18px;flex:0 0 auto;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;}
+    .ap-top{height:64px;display:flex;align-items:center;gap:26px;padding:0 26px;border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5;}
+    .ap-brand{font-weight:700;letter-spacing:.14em;font-size:13px;color:#cfd5e4;min-width:150px;}
+    .ap-nav{display:flex;gap:26px;flex:1;}
+    .ap-nav button{background:none;border:0;color:var(--mut);font-size:13px;padding:22px 0;cursor:pointer;border-bottom:2px solid transparent;}
+    .ap-nav button.is-active{color:var(--accent);border-bottom-color:var(--accent);}
+    .ap-user{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:13px;position:relative;cursor:pointer;}
+    .ap-menu{position:absolute;right:0;top:46px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px;min-width:150px;box-shadow:0 14px 34px rgba(0,0,0,.45);z-index:20;}
+    .ap-menu[hidden]{display:none;}
+    .ap-menu button{width:100%;text-align:left;background:none;border:0;color:var(--text);font:inherit;font-size:13px;padding:9px 11px;border-radius:6px;cursor:pointer;}
+    .ap-menu button:hover{background:var(--panel2);}
+    .ap-lang{width:84px;display:inline-block;flex:0 0 auto;}
+    .ap-lang .cs-btn{padding:7px 10px;font-size:12px;border-radius:8px;}
+    .ap-user b{color:var(--text);font-weight:600;}
+    .ap-avatar{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#e6a15c,#c76b4a);background-size:cover;background-position:center;display:grid;place-items:center;color:#17202f;font-weight:700;font-size:13px;overflow:hidden;}
+    .ap-caret{font-size:10px;color:var(--mut);}
+    .ap-body{display:grid;grid-template-columns:246px 1fr;min-height:calc(100vh - 64px);}
+    .ap-side{background:var(--side);border-right:1px solid var(--line);padding:22px 14px;}
+    .ap-side nav{display:flex;flex-direction:column;gap:3px;}
+    .ap-item{display:flex;align-items:center;gap:13px;width:100%;padding:11px 13px;border:0;border-radius:9px;background:transparent;color:#9aa1b4;font-size:13.5px;text-align:left;cursor:pointer;transition:.14s;position:relative;}
+    .ap-item:hover{background:var(--panel);color:var(--text);}
+    .ap-item.is-active{background:rgba(47,128,237,.12);color:#6ea8ff;}
+    .ap-item.is-active::before{content:"";position:absolute;left:-14px;top:8px;bottom:8px;width:3px;border-radius:3px;background:var(--accent);}
+    .ap-item .ico{opacity:.85;}
+    .ap-badge-num{margin-left:auto;background:var(--accent);color:#fff;font-size:11px;line-height:1;min-width:18px;height:18px;border-radius:9px;display:inline-grid;place-items:center;padding:0 5px;}
+    .ap-badge-num[hidden]{display:none !important;}
+    .ap-main{padding:30px 34px 50px;min-width:0;}
+    .ap-h{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:6px;}
+    .ap-h h1{margin:0;font-size:26px;font-weight:600;letter-spacing:-.01em;}
+    .ap-shared{display:flex;align-items:center;gap:8px;color:var(--mut);font-size:12px;}
+    .ap-shared .s{width:22px;height:22px;border-radius:50%;display:inline-grid;place-items:center;font-size:10px;font-weight:700;color:#101521;}
+    .ap-tabs{display:flex;gap:26px;border-bottom:1px solid var(--line);margin:22px 0 20px;}
+    .ap-tab{background:none;border:0;color:var(--mut);font-size:13px;padding:0 0 12px;cursor:pointer;border-bottom:2px solid transparent;}
+    .ap-tab.is-active{color:var(--accent);border-bottom-color:var(--accent);}
+    .ap-filters{display:flex;flex-wrap:wrap;align-items:flex-end;gap:18px;margin-bottom:18px;}
+    .ap-filters label{display:flex;flex-direction:column;gap:6px;font-size:11px;color:var(--mut);}
+    .ap-filters input,.ap-filters select{background:var(--panel);border:1px solid var(--line);border-radius:8px;color:var(--text);font:inherit;font-size:13px;padding:10px 12px;min-width:150px;outline:none;}
+    .ap-filters input:focus,.ap-filters select:focus{border-color:var(--accent);}
+    .ap-filter-btn{margin-left:auto;background:var(--green);color:#052513;border:0;border-radius:8px;font-weight:700;font-size:13px;padding:12px 40px;cursor:pointer;}
+    .ap-filter-btn:hover{filter:brightness(1.06);}
+    .ap-toolbar{display:flex;align-items:center;gap:14px;margin-bottom:14px;flex-wrap:wrap;}
+    .ap-toolbar .total{font-size:15px;color:var(--mut);}
+    .ap-toolbar .total b{color:var(--text);font-weight:700;}
+    .ap-toolbar .grow{flex:1;}
+    .ap-btn{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:8px;font-size:12.5px;padding:9px 13px;cursor:pointer;}
+    .ap-btn:hover{border-color:#33405c;}
+    .ap-btn--primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600;}
+    .ap-search{background:var(--panel);border:1px solid var(--line);border-radius:8px;color:var(--text);font:inherit;font-size:13px;padding:9px 12px;min-width:200px;outline:none;}
+    .ap-search:focus{border-color:var(--accent);}
+    .ap-table{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;}
+    .ap-thead,.ap-row__main{display:grid;grid-template-columns:1.5fr 1fr 1.2fr .7fr 34px;gap:14px;align-items:center;}
+    .ap-thead{padding:13px 18px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#6b7286;border-bottom:1px solid var(--line);}
+    .ap-row{border-bottom:1px solid var(--line);}
+    .ap-row:last-child{border-bottom:0;}
+    .ap-row__main{padding:13px 18px;cursor:pointer;font-size:13px;}
+    .ap-row__main:hover{background:var(--panel2);}
+    .ap-user-cell{display:flex;align-items:center;gap:10px;min-width:0;}
+    .ap-user-cell b{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+    .ap-dot{width:26px;height:26px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;color:#101521;font-size:11px;font-weight:700;}
+    .ap-src{color:#c4cadd;}
+    .ap-ts{color:var(--mut);font-size:12.5px;white-space:nowrap;}
+    .ap-flag{color:#c4cadd;}
+    .ap-chev{color:#6b7286;text-align:center;transition:transform .15s;}
+    .ap-row.is-open .ap-chev{transform:rotate(180deg);}
+    .ap-detail{max-height:0;overflow:hidden;opacity:0;visibility:hidden;padding:0 18px;transition:max-height .3s ease,opacity .2s ease,padding .3s ease,visibility .3s;}
+    .ap-row.is-open .ap-detail{max-height:1400px;opacity:1;visibility:visible;padding:0 18px 18px;}
+    .ap-detail p{margin:0 0 14px;color:var(--mut);font-size:13px;line-height:1.6;}
+    .stage-form{display:grid;grid-template-columns:1fr 1fr;gap:14px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:16px;}
+    .stage-form label{display:flex;flex-direction:column;gap:6px;font-size:11px;color:var(--mut);}
+    .stage-form select,.stage-form input,.stage-form textarea{background:var(--bg);border:1px solid var(--line);border-radius:7px;color:var(--text);font:inherit;font-size:13px;padding:9px 11px;outline:none;}
+    .stage-form select:focus,.stage-form input:focus,.stage-form textarea:focus{border-color:var(--accent);}
+    .stage-form__wide{grid-column:1/-1;}
+.stage-switch{display:flex;flex-wrap:wrap;gap:8px;grid-column:1/-1;}
+.stage-chip{padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--mut);font:inherit;font-size:12px;cursor:pointer;}
+.stage-chip:hover{color:var(--ink);border-color:var(--accent);}
+.stage-chip.is-active{background:var(--accent);border-color:var(--accent);color:#1b1a14;font-weight:700;}
+.stage-chip--muted.is-active{background:var(--coral);border-color:var(--coral);color:#1b1a14;}
+.stage-chip--danger.is-active{background:var(--danger);border-color:var(--danger);color:#fff;}
+    .ap-check{flex-direction:row !important;align-items:center;gap:9px !important;color:var(--text) !important;}
+    .ap-check input{width:auto;}
+    .ap-actions{display:flex;gap:16px;align-items:center;margin-top:12px;font-size:12.5px;}
+    .ap-actions a{color:var(--accent);text-decoration:none;}
+    .ap-pager{display:flex;align-items:center;gap:6px;margin-top:18px;flex-wrap:wrap;color:var(--mut);font-size:13px;}
+    .ap-pager button{min-width:32px;height:32px;border-radius:7px;border:1px solid transparent;background:transparent;color:var(--mut);font:inherit;font-size:13px;cursor:pointer;}
+    .ap-pager button:hover{background:var(--panel);}
+    .ap-pager button.is-active{background:var(--accent);color:#fff;}
+    .ap-pager .prev{color:#c4cadd;padding:0 8px;}
+    .ap-msg{margin:0 0 12px;padding:11px 14px;border-radius:8px;background:rgba(34,197,94,.12);color:#8ff0b4;font-size:13px;}
+    .ap-msg.is-error{background:rgba(255,93,108,.12);color:#ff9aa4;}
+    .ap-neworder{background:var(--panel);border:1px solid var(--line);border-radius:10px;max-height:0;overflow:hidden;opacity:0;padding:0;margin-bottom:0;transition:max-height .3s ease,opacity .2s ease,padding .3s ease,margin .3s ease;}
+    .ap-neworder.is-open{max-height:1400px;opacity:1;padding:18px;margin-bottom:16px;}
+    .ap-neworder[hidden]{display:none;}
+    .new-form{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+    .new-form label{display:flex;flex-direction:column;gap:6px;font-size:11px;color:var(--mut);}
+    .new-form input,.new-form textarea{background:var(--bg);border:1px solid var(--line);border-radius:7px;color:var(--text);font:inherit;font-size:13px;padding:9px 11px;outline:none;}
+    .new-form input:focus,.new-form textarea:focus{border-color:var(--accent);}
+    .new-form__wide{grid-column:1/-1;}
+    .ap-invite{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px;padding:11px 13px;border:1px dashed #33405c;border-radius:8px;font-size:12.5px;color:var(--mut);}
+    .ap-invite a{color:var(--accent);word-break:break-all;}
+    .ap-settings{max-width:560px;}
+    .ap-settings h2{margin:0 0 4px;font-size:18px;}
+    .ap-settings p{margin:0 0 22px;color:var(--mut);font-size:13px;}
+    .set-row{display:flex;align-items:center;gap:18px;margin-bottom:22px;}
+    .set-preview{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,#e6a15c,#c76b4a);background-size:cover;background-position:center;display:grid;place-items:center;color:#17202f;font-weight:700;font-size:24px;}
+    .set-field{display:flex;flex-direction:column;gap:7px;font-size:11px;color:var(--mut);margin-bottom:18px;}
+    .set-field input[type=text]{background:var(--panel);border:1px solid var(--line);border-radius:8px;color:var(--text);font:inherit;font-size:13.5px;padding:11px 13px;outline:none;}
+    .set-field input[type=text]:focus{border-color:var(--accent);}
+    .set-file{font-size:12.5px;color:var(--mut);}
+    .placeholder{color:var(--mut);font-size:14px;margin-top:10px;}
+    .ap-list-row{display:grid;gap:14px;align-items:center;padding:13px 18px;border-bottom:1px solid var(--line);font-size:13px;}
+    .ap-list-row:last-child{border-bottom:0;}
+    .ap-list-row .cell{min-width:0;overflow-wrap:anywhere;color:#c4cadd;}
+    .ap-list-row .muted{color:var(--mut);font-size:12px;}
+    .ap-badge2{display:inline-block;font-size:11px;padding:3px 9px;border-radius:999px;background:rgba(47,128,237,.16);color:#9cc2ff;}
+    .ap-badge2.warn{background:rgba(255,207,92,.16);color:#ffd98a;}
+    .ap-badge2.ok{background:rgba(34,197,94,.16);color:#8ff0b4;}
+    .ap-badge2.bad{background:rgba(255,93,108,.16);color:#ff9aa4;}
+    .ap-row-actions{display:flex;gap:8px;flex-wrap:wrap;}
+    .cell.ap-row-actions{flex-wrap:nowrap;justify-content:flex-end;}
+    .ap-mini{font-size:12px;padding:6px 10px;border-radius:7px;border:1px solid var(--line);background:var(--panel);color:var(--text);cursor:pointer;white-space:nowrap;}
+    .ap-mini.ok{color:#8ff0b4;border-color:#2b5b3e;}
+    .ap-mini.bad{color:#ff9aa4;border-color:#5b2b33;}
+    .stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;}
+    .stat-card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;}
+    .stat-card b{display:block;font-size:26px;margin-bottom:4px;}
+    .stat-card span{color:var(--mut);font-size:12px;}
+    .help{max-width:660px;color:var(--mut);font-size:14px;line-height:1.7;}
+    .help h2{color:var(--text);font-size:16px;margin:18px 0 8px;}
+    .help ol{margin:0;padding-left:20px;}
+    .help li{margin-bottom:6px;}
+    .req-row{border-bottom:1px solid var(--line);}
+    .req-row:last-child{border-bottom:0;}
+    .req-row__main{display:grid;grid-template-columns:1.3fr 1.3fr 1fr 1fr 1.1fr 30px;gap:14px;align-items:center;padding:13px 18px;font-size:13px;cursor:pointer;}
+    .req-row__main:hover{background:var(--panel2);}
+    .req-row__main .cell{min-width:0;overflow-wrap:anywhere;color:#c4cadd;}
+    .req-row__main .muted{color:var(--mut);font-size:12.5px;}
+    .req-row__main .cs{max-width:150px;}
+    .req-detail{max-height:0;overflow:hidden;opacity:0;visibility:hidden;padding:0 18px;color:var(--mut);font-size:13px;line-height:1.6;transition:max-height .3s ease,opacity .2s ease,padding .3s ease,visibility .3s;}
+    .req-row.is-open .req-detail{max-height:600px;opacity:1;visibility:visible;padding:0 18px 16px;}
+    .req-detail p{margin:4px 0;}
+    .req-detail b{color:var(--text);font-weight:600;}
+    /* ===== visual polish ===== */
+    body{background:
+      radial-gradient(1200px 700px at 12% -10%, rgba(79,124,255,.16), transparent 60%),
+      radial-gradient(1000px 620px at 100% 0%, rgba(155,107,255,.12), transparent 55%),
+      radial-gradient(900px 700px at 50% 120%, rgba(62,207,142,.07), transparent 60%),
+      var(--bg);
+      background-attachment:fixed;}
+    .ap-top{background:rgba(14,16,24,.72);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);border-bottom:1px solid rgba(255,255,255,.06);}
+    .ap-brand{background:linear-gradient(90deg,#d6ddff,#8fb0ff);-webkit-background-clip:text;background-clip:text;color:transparent;}
+    .ap-nav button{position:relative;transition:color .2s ease;}
+    .ap-nav button.is-active{color:#bcd0ff;}
+    .ap-nav button.is-active::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;border-radius:2px;background:linear-gradient(90deg,#4f7cff,#9b6bff);box-shadow:0 0 12px rgba(79,124,255,.7);}
+    .ap-user{padding:5px 10px;border-radius:999px;transition:background .2s ease;}
+    .ap-user:hover{background:rgba(255,255,255,.05);}
+    .ap-avatar{box-shadow:0 0 0 2px rgba(255,255,255,.12),0 6px 16px rgba(79,124,255,.35);}
+    .ap-side{background:linear-gradient(180deg,rgba(20,23,34,.92),rgba(15,18,27,.94));backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);}
+    .ap-item{border-radius:11px;transition:background .18s ease,color .18s ease,transform .18s ease;}
+    .ap-item:hover{transform:translateX(2px);}
+    .ap-item.is-active{background:linear-gradient(90deg,rgba(79,124,255,.22),rgba(79,124,255,.04));box-shadow:inset 3px 0 0 #4f7cff,0 8px 24px -12px rgba(79,124,255,.8);color:#dbe6ff;}
+    .ap-item .ico{transition:transform .18s ease;}
+    .ap-item:hover .ico{transform:scale(1.08);}
+    .ap-badge-num{background:linear-gradient(135deg,#4f7cff,#9b6bff);box-shadow:0 4px 12px -2px rgba(79,124,255,.7);}
+    .ap-h h1{color:#eef2ff;letter-spacing:-.015em;}
+    @supports ((-webkit-background-clip:text) or (background-clip:text)){
+      .ap-h h1{background:linear-gradient(180deg,#fff,#b9c4e6);-webkit-background-clip:text;background-clip:text;color:transparent;}
+    }
+    .ap-table{background:linear-gradient(180deg,rgba(24,28,42,.9),rgba(18,21,32,.92));box-shadow:0 24px 60px -34px rgba(0,0,0,.95);border-color:rgba(255,255,255,.07);}
+    .ap-thead{background:rgba(255,255,255,.02);}
+    .ap-row__main,.req-row__main{transition:background .15s ease;}
+    .ap-row__main:hover,.req-row__main:hover{background:rgba(79,124,255,.06);}
+    .ap-btn{border-radius:9px;transition:background .18s ease,transform .18s ease,border-color .18s ease;}
+    .ap-btn:hover{background:rgba(255,255,255,.05);transform:translateY(-1px);}
+    .ap-btn--primary{background:linear-gradient(135deg,#4f7cff,#6f5bff);border:0;box-shadow:0 8px 20px -8px rgba(79,124,255,.8);}
+    .ap-btn--primary:hover{filter:brightness(1.08);}
+    .ap-filter-btn{background:linear-gradient(135deg,#22c55e,#16a34a);box-shadow:0 10px 24px -10px rgba(34,197,94,.8);transition:transform .18s ease,filter .18s ease;}
+    .ap-filter-btn:hover{transform:translateY(-1px);filter:brightness(1.05);}
+    .stat-card{position:relative;overflow:hidden;background:linear-gradient(160deg,rgba(30,36,54,.95),rgba(20,24,36,.95));border-color:rgba(255,255,255,.07);transition:transform .2s ease,box-shadow .2s ease;}
+    .stat-card::before{content:"";position:absolute;top:0;bottom:0;left:0;width:3px;background:linear-gradient(180deg,#4f7cff,#9b6bff);}
+    .stat-card:hover{transform:translateY(-3px);box-shadow:0 18px 40px -24px rgba(0,0,0,.9);}
+    .stat-card b{font-size:30px;color:#fff;}
+    .ap-search:focus,.ap-filters input:focus,.ap-filters select:focus{border-color:#4f7cff;box-shadow:0 0 0 3px rgba(79,124,255,.18);}
+    .ap-tabs .ap-tab.is-active{text-shadow:0 0 18px rgba(79,124,255,.6);}
+    .ap-badge2{box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);}
+    ::-webkit-scrollbar{width:10px;height:10px;}
+    ::-webkit-scrollbar-thumb{background:rgba(255,255,255,.12);border-radius:8px;border:2px solid transparent;background-clip:content-box;}
+    ::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.2);background-clip:content-box;}
+    @media(max-width:900px){
+      .ap-body{grid-template-columns:1fr;}
+      .ap-side{border-right:0;border-bottom:1px solid var(--line);}
+      .ap-side nav{flex-direction:row;flex-wrap:wrap;}
+      .ap-item.is-active::before{display:none;}
+      .ap-nav{display:none;}
+      .ap-thead{display:none;}
+      .ap-row__main{grid-template-columns:1fr auto;}
+      .ap-src,.ap-ts,.ap-flag{display:none;}
+      .ap-filters,.new-form,.stage-form{grid-template-columns:1fr;}
+      .ap-filter-btn{margin-left:0;width:100%;}
+    }
+  </style>
+</head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.2"/><path d="M5 20c0-3.5 3-6 7-6s7 2.5 7 6"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.5v.5"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5"/><path d="M16 5.5a3 3 0 0 1 0 5.5"/><path d="M18 19c0-2.2-.8-4-2-5"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h6"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.2"/><circle cx="17" cy="6" r="2.2"/><circle cx="17" cy="18" r="2.2"/><path d="M8 11l7-4M8 13l7 4"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V5"/><path d="M7 10l5-5 5 5"/><path d="M5 19h14"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M5 7h14"/><path d="M9 7V5h6v2"/><path d="M7 7l1 13h8l1-13"/><path d="M10 11v5M14 11v5"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M10 9l5 3-5 3z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.2 2.7 5.5 6.1.9-4.4 4.3 1 6-5.4-2.8-5.4 2.8 1-6L3.2 9.6l6.1-.9L12 3.2Z"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="8" r="4"/><path d="M11 11l8 8M16 16l2-2M19 19l2-2"/></symbol>
+  <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M4 13l2.5-7h11L20 13"/><path d="M4 13v6h16v-6"/><path d="M4 13h4l1.5 2h5L16 13h4"/></symbol>
+</svg>
+
+<header class="ap-top">
+  <div class="ap-brand">MEOWK</div>
+  <nav class="ap-nav">
+    <button data-top="dashboards" class="is-active">Dashboards</button>
+    <button data-top="analytics">Analytics</button>
+    <button data-top="reports">Reports</button>
+    <button data-top="settings">Settings</button>
+  </nav>
+  <div class="ap-lang"><select data-lang-select aria-label="Language"><option value="ru">RU</option><option value="en">EN</option></select></div>
+  <div class="ap-user" data-user-menu>
+    <span>Welcome, <b data-admin-name>Admin</b></span>
+    <span class="ap-avatar" data-admin-avatar>A</span>
+    <span class="ap-caret">▾</span>
+    <div class="ap-menu" data-menu hidden><button type="button" data-logout>Log out</button></div>
+  </div>
+</header>
+
+<div class="ap-body">
+  <aside class="ap-side">
+    <nav>
+      <button class="ap-item" data-view="profile" data-title="My Profile"><svg class="ico"><use href="#i-user"/></svg> My Profile</button>
+      <button class="ap-item" data-view="account" data-title="Account Information"><svg class="ico"><use href="#i-info"/></svg> Account Information</button>
+      <button class="ap-item" data-view="users" data-title="Manage Users"><svg class="ico"><use href="#i-users"/></svg> Manage Users</button>
+      <button class="ap-item is-active" data-view="panel" data-title="Заявки"><svg class="ico"><use href="#i-grid"/></svg> Заявки<span class="ap-badge-num" data-badge="orders" hidden></span></button>
+      <button class="ap-item" data-view="customers" data-title="Manage Customer"><svg class="ico"><use href="#i-bag"/></svg> Manage Customer</button>
+      <button class="ap-item" data-view="reports" data-title="Reports"><svg class="ico"><use href="#i-doc"/></svg> Reports<span class="ap-badge-num" data-badge="reports" hidden></span></button>
+      <button class="ap-item" data-view="reviews" data-title="Reviews"><svg class="ico"><use href="#i-star"/></svg> Reviews<span class="ap-badge-num" data-badge="reviews" hidden></span></button>
+      <button class="ap-item" data-view="sessions" data-title="Sessions"><svg class="ico"><use href="#i-key"/></svg> Sessions</button>
+      <button class="ap-item" data-view="sharing" data-title="Data Sharing"><svg class="ico"><use href="#i-share"/></svg> Data Sharing</button>
+      <button class="ap-item" data-view="upload" data-title="Upload Data"><svg class="ico"><use href="#i-upload"/></svg> Upload Data</button>
+      <button class="ap-item" data-view="delete" data-title="Delete All Hydrants"><svg class="ico"><use href="#i-trash"/></svg> Delete All Hydrants</button>
+      <button class="ap-item" data-view="videos" data-title="How-To Videos"><svg class="ico"><use href="#i-video"/></svg> How-To Videos</button>
+    </nav>
+  </aside>
+
+  <main class="ap-main">
+    <!-- Admin Panel -->
+    <section data-pane="panel">
+      <div class="ap-h">
+        <h1>Admin Panel</h1>
+        <div class="ap-shared">Shared with <span class="s" style="background:#6ea8ff">A</span><span class="s" style="background:#f472b6">M</span></div>
+      </div>
+      <p class="ap-msg" data-msg role="status" hidden></p>
+      <div class="ap-tabs">
+        <button class="ap-tab is-active" data-tab="dispatch">Dispatch Logs</button>
+        <button class="ap-tab" data-tab="activity">Activity Logs</button>
+        <button class="ap-tab" data-tab="alluser">All User</button>
+      </div>
+      <div class="ap-filters">
+        <label>Date From<input type="date" data-from></label>
+        <label>Date To<input type="date" data-to></label>
+        <label>Source<select data-source><option value="">All sources</option></select></label>
+        <button class="ap-filter-btn" type="button" data-filter>Filter</button>
+      </div>
+      <div class="ap-toolbar">
+        <span class="total">Total Records <b data-count>0</b></span>
+        <span class="grow"></span>
+        <button class="ap-btn" type="button" data-toggle-new>+ New order</button>
+        <button class="ap-btn" type="button" data-csv>Download Raw Data</button>
+        <input class="ap-search" type="search" placeholder="Search" data-search>
+      </div>
+
+      <div class="ap-neworder" data-neworder hidden>
+        <form class="new-form" data-create>
+          <label>Client name<input name="client_name" maxlength="120" required autocomplete="name"></label>
+          <label>Project title<input name="title" maxlength="140" required placeholder="Coffee shop site"></label>
+          <label>Site type<input name="service_type" maxlength="80" required placeholder="Landing, store…"></label>
+          <label class="new-form__wide">Short summary<textarea name="summary" rows="2" maxlength="1200"></textarea></label>
+          <button class="ap-btn ap-btn--primary" type="submit" style="grid-column:1/-1;justify-self:start">Create order &amp; get link</button>
+        </form>
+        <div class="ap-invite" data-invite hidden><span>One-time client link:</span><a data-invite-link></a><button class="ap-btn" type="button" data-copy>Copy</button></div>
+      </div>
+
+      <div class="ap-table">
+        <div class="ap-thead"><span>User</span><span>Source</span><span>Time Stamp</span><span>Error Flag</span><span></span></div>
+        <div data-orders><p style="padding:18px;color:var(--mut)">Loading…</p></div>
+      </div>
+      <div class="ap-pager" data-pager></div>
+      <div class="ap-h" style="margin-top:28px"><h1>Заявки с сайта</h1><button class="ap-btn" type="button" data-requests-refresh>Обновить</button></div>
+      <p class="ap-msg" data-requests-msg role="status" hidden></p>
+      <div class="ap-table">
+        <div class="ap-thead" style="grid-template-columns:1.3fr 1.3fr 1fr 1fr 1.1fr 30px"><span>Имя</span><span>Контакт</span><span>Проект</span><span>Создана</span><span>Статус</span><span></span></div>
+        <div data-requests-list><p style="padding:18px;color:var(--mut)">Загрузка…</p></div>
+      </div>
+    </section>
+
+    <!-- Settings / profile -->
+    <section data-pane="settings" hidden>
+      <div class="ap-h"><h1>Settings</h1></div>
+      <div class="ap-settings">
+        <div class="set-row">
+          <span class="set-preview" data-avatar-preview>A</span>
+          <label class="set-file">Avatar image<input type="file" accept="image/*" data-avatar-file hidden><br><button class="ap-btn" type="button" data-avatar-pick>Upload avatar</button></label>
+        </div>
+        <label class="set-field">Display name<input type="text" maxlength="40" data-name-input placeholder="Your name"></label>
+        <label class="ap-check"><input type="checkbox" data-local-guard-toggle> Защита при открытии через file:// (хранится в БД)</label>
+        <button class="ap-btn ap-btn--primary" type="button" data-save-profile>Save changes</button>
+        <p class="ap-msg" data-set-msg role="status" hidden style="margin-top:16px"></p>
+      </div>
+    </section>
+
+    <!-- Reports -->
+    <section data-pane="reports" hidden>
+      <div class="ap-h"><h1>Reports</h1><button class="ap-btn" type="button" data-reports-refresh>Refresh</button></div>
+      <p class="ap-msg" data-reports-msg role="status" hidden></p>
+      <div class="ap-table">
+        <div class="ap-thead" style="grid-template-columns:1.1fr 1.6fr .6fr 1.4fr"><span>From</span><span>Message</span><span>Status</span><span>Actions</span></div>
+        <div data-reports-list><p style="padding:18px;color:var(--mut)">Loading…</p></div>
+      </div>
+    </section>
+
+    <!-- Reviews moderation -->
+    <section data-pane="reviews" hidden>
+      <div class="ap-h"><h1>Reviews</h1><button class="ap-btn" type="button" data-reviews-refresh>Refresh</button></div>
+      <p class="ap-msg" data-reviews-msg role="status" hidden></p>
+      <div class="ap-tabs">
+        <button class="ap-tab is-active" data-rview="pending">Pending</button>
+        <button class="ap-tab" data-rview="approved">Approved</button>
+        <button class="ap-tab" data-rview="rejected">Rejected</button>
+        <button class="ap-tab" data-rview="deleted">Deleted</button>
+      </div>
+      <div class="ap-table">
+        <div class="ap-thead" style="grid-template-columns:.9fr 2fr .5fr 1.1fr"><span>Author</span><span>Text</span><span>Rating</span><span>Actions</span></div>
+        <div data-reviews-list><p style="padding:18px;color:var(--mut)">Loading…</p></div>
+      </div>
+    </section>
+
+    <!-- Admin sessions -->
+    <section data-pane="sessions" hidden>
+      <div class="ap-h"><h1>Sessions</h1><button class="ap-btn" type="button" data-sessions-refresh>Refresh</button></div>
+      <p class="ap-msg" data-sessions-msg role="status" hidden></p>
+      <div class="ap-table">
+        <div class="ap-thead" style="grid-template-columns:1.6fr 1.2fr 1.2fr .7fr"><span>Admin</span><span>Signed in</span><span>Expires</span><span></span></div>
+        <div data-sessions-list><p style="padding:18px;color:var(--mut)">Loading…</p></div>
+      </div>
+    </section>
+
+    <!-- Analytics -->
+    <section data-pane="analytics" hidden>
+      <div class="ap-h"><h1>Analytics</h1><button class="ap-btn" type="button" data-analytics-refresh>Refresh</button></div>
+      <p class="ap-msg" data-analytics-msg role="status" hidden></p>
+      <div class="stat-grid" data-stats><p style="padding:18px;color:var(--mut)">Loading…</p></div>
+    </section>
+
+    <!-- Manage Users -->
+    <section data-pane="users" hidden>
+      <div class="ap-h"><h1>Manage Users</h1><button class="ap-btn" type="button" data-users-refresh>Refresh</button></div>
+      <p class="ap-msg" data-users-msg role="status" hidden></p>
+      <div class="ap-table" data-deletions-wrap hidden style="margin-bottom:18px">
+        <div class="ap-thead" style="grid-template-columns:1.6fr 1fr"><span>Deletion requests</span><span>Action</span></div>
+        <div data-deletion-requests></div>
+      </div>
+      <div class="ap-table">
+        <div class="ap-thead" style="grid-template-columns:1.6fr 1.2fr 1fr auto"><span>Email</span><span>Name</span><span>Created</span><span>Action</span></div>
+        <div data-users-list><p style="padding:18px;color:var(--mut)">Loading…</p></div>
+      </div>
+    </section>
+
+    <!-- Manage Customer -->
+    <section data-pane="customers" hidden>
+      <div class="ap-h"><h1>Manage Customer</h1><button class="ap-btn" type="button" data-customers-refresh>Refresh</button></div>
+      <p class="ap-msg" data-customers-msg role="status" hidden></p>
+      <div class="ap-table">
+        <div class="ap-thead" style="grid-template-columns:1.6fr .6fr 1fr"><span>Customer</span><span>Orders</span><span>Created</span></div>
+        <div data-customers-list><p style="padding:18px;color:var(--mut)">Loading…</p></div>
+      </div>
+    </section>
+
+    <!-- Requests (заявки с сайта) -->
+
+
+    <!-- Data Sharing (export) -->
+    <section data-pane="sharing" hidden>
+      <div class="ap-h"><h1>Data Sharing</h1></div>
+      <p class="placeholder">Download your data as CSV files.</p>
+      <div class="ap-row-actions" style="margin-top:14px">
+        <button class="ap-btn" type="button" data-export="orders">Orders CSV</button>
+        <button class="ap-btn" type="button" data-export="users">Users CSV</button>
+        <button class="ap-btn" type="button" data-export="clients">Customers CSV</button>
+        <button class="ap-btn" type="button" data-export="reviews">Reviews CSV</button>
+        <button class="ap-btn" type="button" data-export="reports">Reports CSV</button>
+      </div>
+      <p class="ap-msg" data-sharing-msg role="status" hidden style="margin-top:14px"></p>
+    </section>
+
+    <!-- Upload Data (manual review) -->
+    <section data-pane="upload" hidden>
+      <div class="ap-h"><h1>Upload Data</h1></div>
+      <p class="placeholder">Add a review manually — it is published immediately.</p>
+      <form class="new-form" data-admin-review-create style="margin-top:14px">
+        <label>Author<input name="author" maxlength="80" required></label>
+        <label>Rating<select name="rating"><option value="5">5</option><option value="4">4</option><option value="3">3</option><option value="2">2</option><option value="1">1</option></select></label>
+        <label class="new-form__wide">Text<textarea name="text" rows="3" maxlength="2000" required></textarea></label>
+        <button class="ap-btn ap-btn--primary" type="submit" style="grid-column:1/-1;justify-self:start">Add review</button>
+      </form>
+      <p class="ap-msg" data-upload-msg role="status" hidden style="margin-top:14px"></p>
+    </section>
+
+    <!-- Deleted items (trash) -->
+    <section data-pane="delete" hidden>
+      <div class="ap-h"><h1>История удалённого</h1><button class="ap-btn" type="button" data-trash-refresh>Обновить</button></div>
+      <p class="placeholder">Всё, что удалено, попадает сюда. Каждую запись можно удалить навсегда.</p>
+      <p class="ap-msg" data-trash-msg role="status" hidden></p>
+      <div class="ap-filters">
+        <label>Тип<select data-trash-kind><option value="reviews">Отзывы</option><option value="reports">Жалобы</option><option value="orders">Заказы</option></select></label>
+      </div>
+      <div class="ap-table" style="margin-top:12px">
+        <div class="ap-thead" data-trash-head></div>
+        <div data-trash-list><p style="padding:18px;color:var(--mut)">Загрузка…</p></div>
+      </div>
+    </section>
+
+    <!-- How-To / Help -->
+    <section data-pane="videos" hidden>
+      <div class="ap-h"><h1>How-To Videos</h1></div>
+      <div class="help">
+        <p>Quick guide to the admin panel:</p>
+        <h2>Orders</h2>
+        <ol>
+          <li>Add a new order — the client link appears after saving.</li>
+          <li>Open an order row to change its stage and see updates.</li>
+        </ol>
+        <h2>Reports &amp; Reviews</h2>
+        <ol>
+          <li>In Reports, mark a complaint as reviewing, resolved, or rejected.</li>
+          <li>In Reviews, approve or reject incoming reviews. Deleted ones stay in the Trash section.</li>
+        </ol>
+        <h2>Sessions</h2>
+        <ol>
+          <li>See who is signed in to the panel and revoke other sessions.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Placeholder -->
+    <section data-pane="placeholder" hidden>
+      <div class="ap-h"><h1 data-ph-title>Section</h1></div>
+      <p class="placeholder">This section is not available yet.</p>
+    </section>
+  </main>
+</div>
+
+<template id="adminOrderTemplate">
+  <div class="ap-row" data-row>
+    <div class="ap-row__main" data-row-toggle>
+      <span class="ap-user-cell"><span class="ap-dot" data-dot></span><b data-client></b></span>
+      <span class="ap-src" data-source-cell></span>
+      <span class="ap-ts" data-ts></span>
+      <span class="ap-flag" data-flag>0</span>
+      <span class="ap-chev">⌄</span>
+    </div>
+    <div class="ap-detail">
+      <p data-summary></p>
+      <form class="stage-form" data-stage-form>
+      <div class="stage-switch" data-stage-switch>
+        <button class="stage-chip" type="button" data-stage="brief">Бриф</button>
+        <button class="stage-chip" type="button" data-stage="design">Дизайн</button>
+        <button class="stage-chip" type="button" data-stage="development">Разработка</button>
+        <button class="stage-chip" type="button" data-stage="review">Проверка</button>
+        <button class="stage-chip" type="button" data-stage="launch">Запуск</button>
+        <button class="stage-chip" type="button" data-stage="support">Поддержка</button>
+        <button class="stage-chip" type="button" data-stage="done">Готово</button>
+        <button class="stage-chip stage-chip--muted" type="button" data-stage="paused">Пауза</button>
+        <button class="stage-chip stage-chip--danger" type="button" data-stage="cancelled">Отмена</button>
+      </div>
+        <label class="stage-form__wide">Заголовок обновления<input name="title" maxlength="140" required placeholder="Что изменилось?"></label>
+        <label class="stage-form__wide">Комментарий клиенту<textarea name="note" rows="2" maxlength="2000" placeholder="Необязательно"></textarea></label>
+        <label class="ap-check"><input name="client_visible" type="checkbox" checked>Показывать клиенту</label>
+        <button class="ap-btn ap-btn--primary" type="submit">Отправить обновление</button>
+      </form>
+      <div class="ap-actions"><button class="ap-btn" type="button" data-reissue>Новая ссылка</button><button class="ap-btn" type="button" data-copy-link>Скопировать ссылку</button><a class="ap-btn" data-share-tg target="_blank" rel="noopener" href="#">Telegram</a><button class="ap-btn" type="button" data-order-delete>Удалить</button><a href="client.html" target="_blank" rel="noopener">Открыть кабинет ↗</a></div>
+    </div>
+  </div>
+</template>
+
+<script src="js/admin-i18n.js" defer></script>
+<script src="js/custom-select.js?v=20261125a" defer></script>
+<script src="js/confirm.js?v=20261125b" defer></script>
+  <script src="js/local-guard.js?v=20261125b" defer></script>
+<script src="js/admin-portal.js?v=20261125h" defer></script>
+</body>
+</html>

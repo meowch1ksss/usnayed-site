@@ -384,7 +384,18 @@
 }
 
 @media (max-width: 900px) {
-  .org-calc {
+.pg-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.pg-hero-actions .pg-hero-cta {
+  margin-top: 0;
+}
+
+.org-calc {
     padding: 24px 20px 26px;
   }
 

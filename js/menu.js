@@ -48,7 +48,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const items = getFiltered(category, day);
     if (!items.length) {
-      menuGrid.innerHTML = `<p style="grid-column:1/-1;text-align:center;color:#a49ab8;padding:40px 0;">По вашему запросу ничего не найдено.</p>`;
+      menuGrid.innerHTML = `<div class="menu-empty"><strong>Ничего не нашлось</strong><span>Попробуйте выбрать другой день или категорию.</span></div>`;
       return;
     }
     menuGrid.innerHTML = items.map(it => ProductCard.render(it)).join('');

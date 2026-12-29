@@ -1,0 +1,273 @@
+/* ==========================================================================
+   Парящие карточки главной: преимущества, галерея, отзывы, FAQ.
+   Повторяют характер карточек категорий: плавный подъём, мягкое тёмное
+   свечение и спокойное возвращение на место. FAQ не наклоняется, чтобы
+   раскрытие ответа не дёргалось.
+   ========================================================================== */
+
+:root {
+  --card-float-ease: cubic-bezier(.22, .8, .2, 1);
+  --card-float-shadow:
+    0 28px 56px rgba(0, 0, 0, .52),
+    0 0 42px 6px rgba(0, 0, 0, .42);
+  --card-float-border: rgba(231, 183, 102, .32);
+}
+
+html[data-theme="light"] {
+  --card-float-shadow:
+    0 24px 46px rgba(84, 56, 32, .20),
+    0 0 32px 3px rgba(84, 56, 32, .12);
+  --card-float-border: rgba(185, 132, 50, .34);
+}
+
+/* Общая плавность для карточек с наклоном */
+.why-us-card,
+.why-us-card.tilt,
+.review-card,
+.review-card.tilt,
+.gallery-grid figure,
+.gallery-grid figure.tilt {
+  transition:
+    transform .62s var(--card-float-ease),
+    box-shadow .55s var(--card-float-ease),
+    border-color .35s ease,
+    filter .45s ease;
+}
+
+/* Преимущества, отзывы, галерея */
+@media (hover: hover) and (pointer: fine) {
+  .why-us-card:hover,
+  .why-us-card.tilt:hover,
+  .review-card:hover,
+  .review-card.tilt:hover {
+    transform:
+      perspective(900px)
+      rotateX(var(--tilt-x, 0deg))
+      rotateY(var(--tilt-y, 0deg))
+      translateY(-8px)
+      scale(1.01);
+    border-color: var(--card-float-border);
+    box-shadow: var(--card-float-shadow);
+    filter: saturate(1.02);
+  }
+
+  .gallery-grid figure:hover,
+  .gallery-grid figure.tilt:hover {
+    transform: translateY(-4px);
+    border-color: var(--line);
+    box-shadow: 0 24px 48px rgba(0, 0, 0, .5), 0 0 34px 4px rgba(0, 0, 0, .42);
+    filter: none;
+  }
+
+  html[data-theme="light"] .gallery-grid figure:hover,
+  html[data-theme="light"] .gallery-grid figure.tilt:hover {
+    box-shadow: 0 22px 44px rgba(84, 56, 32, .18), 0 0 28px 2px rgba(84, 56, 32, .10);
+  }
+
+  .why-us-card:hover::before,
+  .why-us-card:hover::after {
+    opacity: 1;
+  }
+}
+
+/* Нажатие: короткое мягкое утапливание, без дёрганья */
+.why-us-card:active,
+.why-us-card.tilt:active,
+.review-card:active,
+.review-card.tilt:active {
+  transition-duration: .16s;
+  transform:
+    perspective(900px)
+    rotateX(var(--tilt-x, 0deg))
+    rotateY(var(--tilt-y, 0deg))
+    translateY(-2px)
+    scale(.996);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, .38), 0 0 22px rgba(0, 0, 0, .28);
+}
+
+.gallery-grid figure:active,
+.gallery-grid figure.tilt:active {
+  transition-duration: .16s;
+  transform: translateY(-1px);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, .38);
+}
+
+/* FAQ: наклон и подъём как у карточек категорий, без «проседания» при клике */
+.faq-list {
+  perspective: 900px;
+}
+
+.faq-item,
+.faq-item.tilt {
+  transform-origin: 50% 50%;
+  transition:
+    transform .55s var(--card-float-ease),
+    box-shadow .5s var(--card-float-ease),
+    border-color .35s ease,
+    background .3s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .faq-item:hover,
+  .faq-item.tilt:hover {
+    transform:
+      perspective(900px)
+      rotateX(var(--tilt-x, 0deg))
+      rotateY(var(--tilt-y, 0deg))
+      translateY(-6px);
+    border-color: var(--card-float-border);
+    box-shadow: var(--card-float-shadow);
+  }
+}
+
+.faq-item:active,
+.faq-item.tilt:active {
+  transform:
+    perspective(900px)
+    rotateX(var(--tilt-x, 0deg))
+    rotateY(var(--tilt-y, 0deg))
+    translateY(var(--tilt-lift, 0px));
+  transition-duration: .15s;
+}
+
+.faq-item:not(.tilt):hover,
+.faq-item:not(.tilt):active {
+  transform: none;
+}
+
+.faq-item.is-open {
+  border-color: rgba(231, 183, 102, .44);
+  background: var(--surface);
+  box-shadow:
+    0 22px 48px rgba(0, 0, 0, .46),
+    0 0 36px 4px rgba(0, 0, 0, .34),
+    inset 0 2px 12px rgba(0, 0, 0, .30);
+}
+
+html[data-theme="light"] .faq-item.is-open {
+  border-color: rgba(185, 132, 50, .42);
+  background: #FFF8EE;
+  box-shadow:
+    0 18px 38px rgba(84, 56, 32, .16),
+    0 0 26px rgba(84, 56, 32, .08),
+    inset 0 2px 8px rgba(84, 56, 32, .08);
+}
+/* Плавное раскрытие FAQ без скачков */
+.faq-answer {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows .42s var(--card-float-ease) !important;
+}
+
+.faq-item.is-open .faq-answer {
+  grid-template-rows: 1fr;
+}
+
+.faq-answer-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.faq-answer-content {
+  opacity: 0;
+  translate: 0 -8px;
+  transition: opacity .28s ease, translate .4s var(--card-float-ease);
+}
+
+.faq-item.is-open .faq-answer-content {
+  opacity: 1;
+  translate: 0 0;
+  transition-delay: .06s;
+}
+
+.faq-question::after {
+  content: '+';
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transform-origin: 50% 50%;
+  transition: transform .42s var(--card-float-ease), color .3s ease;
+}
+
+.faq-item.is-open .faq-question::after {
+  content: '+';
+  transform: rotate(135deg);
+  color: var(--at-gold-2);
+}
+
+/* Галерея — без тени и рамки, с мягким 3D-наклоном как у карточек категорий */
+.gallery-grid figure,
+.gallery-grid figure.tilt {
+  border: 0 !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.gallery-grid figure:hover,
+.gallery-grid figure.tilt:hover {
+  border: 0 !important;
+  outline: none !important;
+  box-shadow: none !important;
+  filter: none !important;
+  transform:
+    perspective(900px)
+    rotateX(var(--tilt-x, 0deg))
+    rotateY(var(--tilt-y, 0deg))
+    translateY(-4px) !important;
+}
+
+.gallery-grid figure:active,
+.gallery-grid figure.tilt:active {
+  border: 0 !important;
+  outline: none !important;
+  box-shadow: none !important;
+  filter: none !important;
+  transform:
+    perspective(900px)
+    rotateX(var(--tilt-x, 0deg))
+    rotateY(var(--tilt-y, 0deg))
+    translateY(-2px) !important;
+}
+
+/* Подпись не должна подниматься и менять фон при наведении */
+.gallery-grid figure figcaption,
+.gallery-grid figure:hover figcaption {
+  transition: none !important;
+  transform: none !important;
+}
+
+.gallery-grid figure:hover figcaption {
+  background: linear-gradient(transparent, rgba(12, 8, 5, .88));
+  color: #FFF8EC;
+}
+
+/* Уважение к настройке «меньше движения» */
+@media (prefers-reduced-motion: reduce) {
+  .why-us-card,
+  .why-us-card.tilt,
+  .review-card,
+  .review-card.tilt,
+  .gallery-grid figure,
+  .gallery-grid figure.tilt,
+  .faq-item,
+  .faq-item.tilt,
+  .faq-answer,
+  .faq-answer-content {
+    transition: none !important;
+  }
+
+  .why-us-card:hover,
+  .why-us-card.tilt:hover,
+  .review-card:hover,
+  .review-card.tilt:hover,
+  .gallery-grid figure:hover,
+  .gallery-grid figure.tilt:hover,
+  .faq-item:hover,
+  .faq-item.tilt:hover,
+  .why-us-card:active,
+  .review-card:active,
+  .gallery-grid figure:active {
+    transform: none !important;
+    translate: none !important;
+  }
+}

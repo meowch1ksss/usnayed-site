@@ -22,7 +22,8 @@ document.addEventListener('DOMContentLoaded', () => {
       loginBox.classList.add('hidden');
       registerBox.classList.remove('hidden');
       userProfile.classList.add('hidden');
-      generateCaptcha();
+      generateCaptcha('register');
+      if (regCaptchaInput) regCaptchaInput.value = '';
     });
   }
 
@@ -32,6 +33,8 @@ document.addEventListener('DOMContentLoaded', () => {
       loginBox.classList.remove('hidden');
       registerBox.classList.add('hidden');
       userProfile.classList.add('hidden');
+      generateCaptcha('login');
+      if (loginCaptchaInput) loginCaptchaInput.value = '';
     });
   }
 
@@ -53,23 +56,29 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const captchaCanvas = document.getElementById('captchaCanvas');
   const regCaptchaInput = document.getElementById('regCaptcha');
+  const loginCaptchaCanvas = document.getElementById('loginCaptchaCanvas');
+  const loginCaptchaInput = document.getElementById('loginCaptcha');
+  const captchaCodes = { register: '', login: '' };
   let currentCaptchaCode = '';
 
-  function generateCaptcha() {
-    if (!captchaCanvas) return;
-    const ctx = captchaCanvas.getContext('2d');
-    const w = captchaCanvas.width;
-    const h = captchaCanvas.height;
+  function generateCaptcha(kind = 'register') {
+    const canvas = kind === 'login' ? loginCaptchaCanvas : captchaCanvas;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const w = canvas.width;
+    const h = canvas.height;
 
     ctx.clearRect(0, 0, w, h);
     ctx.fillStyle = '#fff';
     ctx.fillRect(0, 0, w, h);
 
     const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-    currentCaptchaCode = '';
+    let code = '';
     for (let i = 0; i < 5; i++) {
-      currentCaptchaCode += chars[Math.floor(Math.random() * chars.length)];
+      code += chars[Math.floor(Math.random() * chars.length)];
     }
+    captchaCodes[kind] = code;
+    if (kind === 'register') currentCaptchaCode = code;
 
     for (let i = 0; i < 100; i++) {
       ctx.fillStyle = `rgba(${Math.random()*100},${Math.random()*100},${Math.random()*100},${Math.random()*0.5})`;
@@ -87,7 +96,7 @@ document.addEventListener('DOMContentLoaded', () => {
       ctx.stroke();
     }
 
-    for (let i = 0; i < currentCaptchaCode.length; i++) {
+    for (let i = 0; i < code.length; i++) {
       ctx.save();
       const x = 20 + i * 30 + (Math.random() * 10 - 5);
       const y = 30 + (Math.random() * 10 - 5);
@@ -98,18 +107,22 @@ document.addEventListener('DOMContentLoaded', () => {
       ctx.fillStyle = `rgb(${Math.random()*80},${Math.random()*80},${Math.random()*80})`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText(currentCaptchaCode[i], 0, 0);
+      ctx.fillText(code[i], 0, 0);
       ctx.restore();
     }
   }
 
-  if (captchaCanvas) {
-    captchaCanvas.addEventListener('click', () => {
-      generateCaptcha();
-      if (regCaptchaInput) regCaptchaInput.value = '';
+  function setupCaptcha(kind, canvas, input) {
+    if (!canvas) return;
+    canvas.addEventListener('click', () => {
+      generateCaptcha(kind);
+      if (input) input.value = '';
     });
-    generateCaptcha();
+    generateCaptcha(kind);
   }
+
+  setupCaptcha('register', captchaCanvas, regCaptchaInput);
+  setupCaptcha('login', loginCaptchaCanvas, loginCaptchaInput);
 
   function updateUI() {
     if (currentUser) {
@@ -231,9 +244,9 @@ document.addEventListener('DOMContentLoaded', () => {
       if (password !== passwordConfirm) return showToast('Пароли не совпадают', 'error');
       if (password.length < 6) return showToast('Пароль должен быть минимум 6 символов', 'error');
 
-      if (captchaInput !== currentCaptchaCode) {
+      if (captchaInput !== captchaCodes.register) {
         showToast('Неверный код с картинки', 'error');
-        generateCaptcha();
+        generateCaptcha('register');
         document.getElementById('regCaptcha').value = '';
         return;
       }
@@ -278,6 +291,17 @@ document.addEventListener('DOMContentLoaded', () => {
       e.preventDefault();
       const emailOrLogin = document.getElementById('loginEmail').value.trim();
       const password = document.getElementById('loginPassword').value;
+      const captchaInput = loginCaptchaInput ? loginCaptchaInput.value.trim().toUpperCase() : '';
+
+      if (captchaInput !== captchaCodes.login) {
+        showToast('Неверный код с картинки', 'error');
+        generateCaptcha('login');
+        if (loginCaptchaInput) {
+          loginCaptchaInput.value = '';
+          loginCaptchaInput.focus();
+        }
+        return;
+      }
 
       const submitBtn = loginForm.querySelector('button[type="submit"]');
       const originalText = submitBtn.textContent;
@@ -294,6 +318,8 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!res.ok) {
           const err = await res.json().catch(() => ({}));
           showToast(err.message || 'Неверный логин или пароль', 'error');
+          generateCaptcha('login');
+          if (loginCaptchaInput) loginCaptchaInput.value = '';
           return;
         }
 

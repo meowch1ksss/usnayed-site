@@ -1,0 +1,141 @@
+/* Документы на странице лицензий */
+.license-docs-grid {
+  display: grid;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.license-doc-card {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  padding: 18px;
+  border: 1px solid var(--line, rgba(248, 241, 229, .12));
+  border-radius: 18px;
+  background: var(--field, #191310);
+  transition: border-color .25s ease, transform .25s ease, box-shadow .25s ease;
+}
+
+.license-doc-card:hover {
+  border-color: rgba(229, 138, 78, .45);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, .2);
+}
+
+.license-doc-icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  flex: none;
+  border: 1px solid rgba(229, 138, 78, .3);
+  border-radius: 14px;
+  background: rgba(229, 138, 78, .10);
+  color: var(--accent-2, #f0915c);
+}
+
+.license-doc-icon svg {
+  width: 23px;
+  height: 23px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.license-doc-body {
+  min-width: 0;
+}
+
+.license-doc-kicker {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--muted, #9c8f80);
+  font-family: var(--font-sans, 'Manrope', sans-serif);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.license-doc-body h4 {
+  margin: 0 0 6px;
+  color: var(--ink, #f8f1e5);
+  font-family: var(--font-display, 'Prata', Georgia, serif);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+.license-doc-body p {
+  margin: 0 0 12px;
+  color: var(--ink-2, #c8baa8);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.license-doc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.license-doc-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 8px 14px;
+  border: 1px solid var(--line, rgba(248, 241, 229, .12));
+  border-radius: 999px;
+  color: var(--ink-2, #c8baa8);
+  font-family: var(--font-sans, 'Manrope', sans-serif);
+  font-size: 11.5px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color .2s ease, background .2s ease, color .2s ease, transform .2s ease;
+}
+
+.license-doc-actions a:hover {
+  color: var(--ink, #f8f1e5);
+  border-color: rgba(229, 138, 78, .5);
+  background: rgba(229, 138, 78, .08);
+  transform: translateY(-1px);
+}
+
+.license-doc-actions a.license-doc-primary {
+  border-color: transparent;
+  background: linear-gradient(135deg, var(--at-gold-2, #e7b766), var(--accent, #e58a4e));
+  color: #1c120b;
+  box-shadow: 0 8px 20px rgba(229, 138, 78, .2);
+}
+
+.license-doc-actions a.license-doc-primary:hover {
+  color: #1c120b;
+  background: linear-gradient(135deg, #f0c77e, var(--accent-2, #f0915c));
+}
+
+.license-docs-note {
+  margin: 14px 0 0 !important;
+  color: var(--muted, #9c8f80) !important;
+  font-size: 12px !important;
+  line-height: 1.6 !important;
+}
+
+@media (max-width: 600px) {
+  .license-doc-card {
+    padding: 15px;
+    gap: 12px;
+  }
+
+  .license-doc-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+  }
+
+  .license-doc-body h4 {
+    font-size: 18px;
+  }
+}

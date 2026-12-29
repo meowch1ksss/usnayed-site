@@ -24,6 +24,8 @@ const actual = new Set([
   ...walk('js'),
   ...walk('images'),
   ...walk('rimgs'),
+  ...walk('assets'),
+  ...walk('docs'),
 ]);
 
 const pages = readdirSync(ROOT).filter((f) => f.endsWith('.html'));

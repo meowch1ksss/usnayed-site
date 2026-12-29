@@ -1,0 +1,34 @@
+[
+  {
+    "type": "click",
+    "selector": ".faq-item:first-child .faq-question"
+  },
+  {
+    "type": "assert",
+    "selector": ".faq-item:first-child",
+    "property": "class",
+    "equals": "faq-item is-open"
+  },
+  {
+    "type": "assert",
+    "selector": ".faq-item:first-child .faq-question",
+    "property": "aria-expanded",
+    "equals": "true"
+  },
+  {
+    "type": "click",
+    "selector": ".faq-item:first-child .faq-question"
+  },
+  {
+    "type": "assert",
+    "selector": ".faq-item:first-child",
+    "property": "class",
+    "equals": "faq-item"
+  },
+  {
+    "type": "assert",
+    "selector": ".faq-item:first-child .faq-question",
+    "property": "aria-expanded",
+    "equals": "false"
+  }
+]

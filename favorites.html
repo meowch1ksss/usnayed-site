@@ -5,9 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Избранное — У нас обед</title>
 
+  <!-- seo:start -->
   <meta name="description" content="Избранные блюда «У нас обед»: сохраняйте понравившиеся обеды, чтобы заказать их снова в пару кликов.">
-  <link rel="canonical" href="https://usnayed-site.pages.dev/favorites.html">
   <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://usnayed-site.pages.dev/favorites.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="У нас обед">
   <meta property="og:locale" content="ru_RU">
@@ -22,13 +23,15 @@
   <meta name="twitter:title" content="Избранное — У нас обед">
   <meta name="twitter:description" content="Избранные блюда «У нас обед»: сохраняйте понравившиеся обеды, чтобы заказать их снова в пару кликов.">
   <meta name="twitter:image" content="https://usnayed-site.pages.dev/images/og-image.png">
-  <meta name="theme-color" content="#100b1c">
+  <meta name="theme-color" content="#120d0a">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+  <!-- seo:end -->
 
-  <link rel="stylesheet" href="css/styles.css">
+
+<link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/sections.css">
   <link rel="stylesheet" href="css/favorites.css">
   <link rel="stylesheet" href="css/mobile.css">
@@ -36,10 +39,18 @@
   <script src="js/config.js" defer></script>
   <script src="js/store.js" defer></script>
   <script src="js/data.js" defer></script>
-  <script src="js/ui/product-card.js" defer></script>
-  <script src="js/site.js" defer></script>
+  <script src="js/ui/product-card.js?v=3" defer></script>
+  <script src="js/site.js?v=4" defer></script>
+  <script src="js/doc-redirect.js?v=1" defer></script>
   <script src="js/search.js" defer></script>
   <script src="js/favorites.js" defer></script>
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/warm.css">
+  <script src="js/prefs.js"></script>
+  <link rel="stylesheet" href="css/meowk-badge.css">
+  <link rel="stylesheet" href="css/atelier.css?v=10">
+  <link rel="stylesheet" href="css/quick-view.css?v=1">
+  <link href="https://fonts.googleapis.com/css2?family=Prata&display=swap" rel="stylesheet">
 </head>
 <body>
   <header class="site-header">
@@ -89,9 +100,9 @@
 
   <main class="page-section page-shell" style="min-height: 70vh; padding-top: 40px; padding-bottom: 80px;">
     <div class="section-center">
-      <span class="eyebrow section-pill">✦ ЛИЧНАЯ КОЛЛЕКЦИЯ ✦</span>
-      <h2>Избранное</h2>
-      <p class="section-subtitle">✦ сохраненное на потом ✦</p>
+      <span class="eyebrow section-pill">ЛИЧНАЯ КОЛЛЕКЦИЯ</span>
+      <h1>Избранное</h1>
+      <p class="section-subtitle">сохраненное на потом</p>
     </div>
 
     <div id="favoritesGrid" class="product-grid"></div>
@@ -191,11 +202,12 @@
       <p class="ft-copy">© 2026 ООО «У нас обед»</p>
       <a class="ft-policy" href="privacy.html">Политика конфиденциальности</a>
       <a class="ft-cookie" href="cookies.html">Cookie</a>
+      <a class="ft-license" href="licenses.html">Лицензии</a>
             <p class="ft-area">Доставка: Ростов-на-Дону · Аксай · Батайск</p>
       <button class="ft-up" type="button" data-scroll-top aria-label="Вернуться наверх">
         Наверх <span aria-hidden="true">↑</span>
       </button>
-      <a class="ft-made" href="index.html" aria-label="Сделано MEOWK">
+      <a class="ft-made" href="https://meowk.pages.dev" aria-label="Сделано MEOWK">
         <span>Made</span>
         <span class="ft-cat" aria-hidden="true">
           <svg viewBox="0 0 34 32">

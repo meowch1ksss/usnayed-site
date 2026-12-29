@@ -56,9 +56,10 @@
 
     return `
       <article class="product-card" data-card-id="${sid}">
-        <div class="product-image-wrap" data-product="${sid}" role="button" tabindex="0" aria-label="Подробнее: ${esc(item.name)}">
+        <div class="product-image-wrap" data-product="${sid}" data-quick-view="${sid}" role="button" tabindex="0" aria-label="Быстрый просмотр: ${esc(item.name)}">
           <img src="${esc(item.image)}" alt="${esc(item.name)}" loading="lazy"
                onerror="this.onerror=null;this.src='images/placeholder.svg'">
+          <span class="product-quick-hint" aria-hidden="true">Быстрый просмотр</span>
         </div>
 
         ${showFavBtn ? `
@@ -72,14 +73,14 @@
         ${showRemoveFav ? `
           <button class="favorite-card-remove" data-action="remove-favorite" data-id="${sid}" aria-label="Удалить из избранного">✕</button>` : ''}
 
-        <div class="product-info" style="padding: 20px;">
+        <div class="product-info">
           <div class="product-category">${esc(item.category)}</div>
-          <div class="product-title" style="font-size: 15px; margin-bottom: 8px;">${esc(item.name)}</div>
-          <p style="font-size: 12px; color: var(--muted); margin-bottom: 15px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">${esc(item.description || '')}</p>
+          <div class="product-title" data-quick-view="${sid}">${esc(item.name)}</div>
+          <p class="product-desc">${esc(item.description || '')}</p>
           <div class="product-bottom">
             <div class="price-block">
               <span class="product-price">${item.price} ₽</span>
-              <span class="old-price" style="margin-left: 8px;">${esc(item.weight || '')}</span>
+              <span class="product-weight">${esc(item.weight || '')}</span>
             </div>
             <div class="card-action-container">${renderAction(sid, qty)}</div>
           </div>
@@ -113,6 +114,183 @@
 
   const handlerMap = new WeakMap();
 
+  let quickViewEl = null;
+  let quickViewReturnFocus = null;
+  let quickViewProduct = null;
+
+  function quickViewMarkup() {
+    return `
+      <div class="quick-view__backdrop" data-qv-close></div>
+      <div class="quick-view__panel" role="dialog" aria-modal="true" aria-labelledby="quickViewTitle">
+        <button class="quick-view__close" type="button" data-qv-close aria-label="Закрыть быстрый просмотр">×</button>
+        <div class="quick-view__media">
+          <img id="quickViewImage" alt="">
+          <span class="quick-view__badge" id="quickViewBadge"></span>
+        </div>
+        <div class="quick-view__content">
+          <span class="quick-view__eyebrow" id="quickViewMeta"></span>
+          <h2 class="quick-view__title" id="quickViewTitle"></h2>
+          <p class="quick-view__desc" id="quickViewDesc"></p>
+          <div class="quick-view__facts" id="quickViewFacts"></div>
+          <div class="quick-view__buy">
+            <div>
+              <div class="quick-view__price" id="quickViewPrice"></div>
+              <div class="quick-view__weight" id="quickViewWeight"></div>
+            </div>
+            <div class="quick-view__action" id="quickViewAction"></div>
+          </div>
+          <div class="quick-view__footer">
+            <button class="quick-view__fav" type="button" id="quickViewFav" data-action="favorite">
+              ${heartSvg}
+              <span id="quickViewFavLabel">В избранное</span>
+            </button>
+            <a class="quick-view__cart-link" href="cart.html">Открыть корзину →</a>
+          </div>
+        </div>
+      </div>`;
+  }
+
+  function syncProductCards(id) {
+    const sid = String(id);
+    const qty = Store.getCartQty(sid);
+    const favorite = Store.isFavorite(sid);
+    document.querySelectorAll(`.product-card[data-card-id="${sid}"]`).forEach((card) => {
+      updateActionUI(card.parentElement || document, sid, { qty, favorite });
+    });
+  }
+
+  function updateQuickViewState() {
+    if (!quickViewEl || !quickViewProduct) return;
+    const sid = String(quickViewProduct.id);
+    const qvAction = quickViewEl.querySelector('#quickViewAction');
+    if (qvAction) qvAction.innerHTML = renderAction(sid, Store.getCartQty(sid));
+
+    const favBtn = quickViewEl.querySelector('#quickViewFav');
+    const favLabel = quickViewEl.querySelector('#quickViewFavLabel');
+    const isFav = Store.isFavorite(sid);
+    if (favBtn) {
+      favBtn.classList.toggle('active', isFav);
+      favBtn.setAttribute('aria-pressed', String(isFav));
+    }
+    if (favLabel) favLabel.textContent = isFav ? 'В избранном' : 'В избранное';
+  }
+
+  function ensureQuickView() {
+    if (quickViewEl) return quickViewEl;
+    quickViewEl = document.createElement('div');
+    quickViewEl.className = 'quick-view';
+    quickViewEl.id = 'quickView';
+    quickViewEl.hidden = true;
+    quickViewEl.setAttribute('aria-hidden', 'true');
+    quickViewEl.innerHTML = quickViewMarkup();
+    document.body.appendChild(quickViewEl);
+
+    quickViewEl.addEventListener('click', (event) => {
+      if (event.target.closest('[data-qv-close]')) {
+        closeQuickView();
+        return;
+      }
+      const btn = event.target.closest('button[data-action]');
+      if (!btn || !quickViewProduct) return;
+      event.preventDefault();
+      event.stopPropagation();
+      const id = btn.dataset.id || String(quickViewProduct.id);
+      const action = btn.dataset.action;
+      if (action === 'add' || action === 'plus') {
+        Store.addToCart(id, +1);
+        if (window.showToast) window.showToast(`«${quickViewProduct.name}» добавлен в корзину`, 'success', quickViewProduct.image);
+      } else if (action === 'minus') {
+        Store.addToCart(id, -1);
+        if (window.showToast) window.showToast(`«${quickViewProduct.name}» удалён из корзины`, 'error', quickViewProduct.image);
+      } else if (action === 'favorite') {
+        const isFav = Store.toggleFavorite(id);
+        if (window.showToast) {
+          window.showToast(
+            isFav ? `«${quickViewProduct.name}» добавлен в избранное` : `«${quickViewProduct.name}» удалён из избранного`,
+            isFav ? 'success' : 'error',
+            quickViewProduct.image
+          );
+        }
+      }
+      updateQuickViewState();
+      syncProductCards(id);
+    });
+
+    quickViewEl.addEventListener('change', (event) => {
+      if (!event.target.classList.contains('qty-input') || !quickViewProduct) return;
+      const id = event.target.dataset.id || String(quickViewProduct.id);
+      let qty = parseInt(event.target.value, 10);
+      if (!Number.isFinite(qty) || qty < 1) qty = 1;
+      if (qty > 99) qty = 99;
+      const cart = Store.getCart();
+      const row = cart.find(item => item.id === String(id));
+      if (row) row.qty = qty;
+      else cart.push({ id: String(id), qty });
+      Store.saveCart(cart);
+      updateQuickViewState();
+      syncProductCards(id);
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && quickViewEl && !quickViewEl.hidden) closeQuickView();
+    });
+    return quickViewEl;
+  }
+
+  function openQuickView(id) {
+    const item = findProduct(id);
+    if (!item) return;
+    const qv = ensureQuickView();
+    quickViewProduct = item;
+    const sid = String(item.id);
+
+    qv.querySelector('#quickViewImage').src = item.image || 'images/placeholder.svg';
+    qv.querySelector('#quickViewImage').alt = item.name || '';
+    const badge = qv.querySelector('#quickViewBadge');
+    badge.textContent = item.badge || item.day || '';
+    badge.hidden = !badge.textContent;
+
+    qv.querySelector('#quickViewMeta').textContent = item.category || '';
+    qv.querySelector('#quickViewTitle').textContent = item.name || '';
+    const desc = qv.querySelector('#quickViewDesc');
+    desc.textContent = item.description || 'Домашнее блюдо из нашего меню.';
+    desc.hidden = false;
+
+    const facts = qv.querySelector('#quickViewFacts');
+    const meta = Array.isArray(item.meta) && item.meta.length ? item.meta : [item.weight].filter(Boolean);
+    facts.innerHTML = meta.map(value => `<span>${esc(value)}</span>`).join('') +
+      (item.day ? `<span>${esc(item.day)}</span>` : '');
+
+    qv.querySelector('#quickViewPrice').textContent = `${item.price} ₽`;
+    qv.querySelector('#quickViewWeight').textContent = item.weight || '';
+
+    const favBtn = qv.querySelector('#quickViewFav');
+    favBtn.hidden = false;
+    updateQuickViewState();
+
+    quickViewReturnFocus = document.activeElement;
+    qv.hidden = false;
+    qv.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('quick-view-open');
+    requestAnimationFrame(() => qv.classList.add('open'));
+    const closeBtn = qv.querySelector('.quick-view__close');
+    if (closeBtn) closeBtn.focus({ preventScroll: true });
+  }
+
+  function closeQuickView() {
+    if (!quickViewEl || quickViewEl.hidden) return;
+    quickViewEl.classList.remove('open');
+    quickViewEl.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('quick-view-open');
+    const el = quickViewEl;
+    setTimeout(() => {
+      if (!el.classList.contains('open')) el.hidden = true;
+    }, 220);
+    if (quickViewReturnFocus && typeof quickViewReturnFocus.focus === 'function') {
+      quickViewReturnFocus.focus({ preventScroll: true });
+    }
+  }
+
   function findRoot(el) {
     for (let node = el; node; node = node.parentElement) {
       if (handlerMap.has(node)) return node;
@@ -128,6 +306,16 @@
     window.__pcBound = true;
 
     document.addEventListener('click', (e) => {
+      const trigger = e.target.closest('[data-quick-view]');
+      if (trigger && !e.target.closest('button')) {
+        const id = trigger.dataset.quickView;
+        if (id) {
+          e.preventDefault();
+          openQuickView(id);
+        }
+        return;
+      }
+
       const btn = e.target.closest('button[data-action]');
       if (!btn) return;
       if (!btn.closest('.product-card, .cart-item, .search-result-item')) return;
@@ -156,6 +344,15 @@
         case 'remove':          h.onRemove?.(id, product); break;
       }
     }, true);
+
+    document.addEventListener('keydown', (e) => {
+      const trigger = e.target.closest('[data-quick-view]');
+      if (!trigger || (e.key !== 'Enter' && e.key !== ' ')) return;
+      if (e.target.closest('button')) return;
+      e.preventDefault();
+      const id = trigger.dataset.quickView;
+      if (id) openQuickView(id);
+    });
 
     document.addEventListener('change', (e) => {
       if (!e.target.classList.contains('qty-input')) return;
@@ -218,5 +415,6 @@
     find: findProduct,
     esc,
     defaultAdd, defaultMinus, defaultInput, defaultFavorite,
+    openQuickView, closeQuickView,
   };
 })();

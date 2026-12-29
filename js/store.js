@@ -8,6 +8,7 @@
     user:      'nyxora:user',
     users:     'nyxora:users',
     token:     'nyxora:token',
+    orgProfile: 'usnayed:org-profile',
   };
 
 
@@ -149,6 +150,10 @@
   const setToken = (t) => localStorage.setItem(KEYS.token, t);
   const clearToken = () => localStorage.removeItem(KEYS.token);
 
+  const getOrgProfile = () => read(KEYS.orgProfile, null);
+  const saveOrgProfile = (profile) => write(KEYS.orgProfile, profile || {});
+  const clearOrgProfile = () => localStorage.removeItem(KEYS.orgProfile);
+
 
   async function apiFetch(url, options = {}) {
     const timeout = window.APP_CONFIG?.FETCH_TIMEOUT ?? 10000;
@@ -191,6 +196,7 @@
     getOrders, saveOrders, clearOrders,
     getUser, setUser, clearUser, getUsers, saveUsers,
     getToken, setToken, clearToken,
+    getOrgProfile, saveOrgProfile, clearOrgProfile,
     apiFetch,
   };
 })();

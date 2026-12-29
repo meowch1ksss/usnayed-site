@@ -1,0 +1,499 @@
+.cook3d {
+  position: relative;
+  max-width: var(--content, 1220px);
+  margin: 0 auto;
+  padding: 26px 24px 44px;
+}
+
+.cook3d__header {
+  max-width: 760px;
+  margin: 0 0 34px;
+}
+
+.cook3d__header h2 {
+  margin: 16px 0 14px;
+  color: var(--ink);
+  font-family: var(--font-display, 'Prata', serif);
+  font-size: clamp(32px, 3.6vw, 48px);
+  font-weight: 400;
+  letter-spacing: -.02em;
+  line-height: 1.06;
+  text-wrap: balance;
+}
+
+.cook3d__header p {
+  max-width: 560px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.cook3d__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, .94fr);
+  gap: 36px;
+  align-items: start;
+}
+
+.cook3d__stage {
+  position: sticky;
+  top: 92px;
+  height: min(72vh, 680px);
+  min-height: 440px;
+  overflow: hidden;
+  border: 1px solid rgba(248, 241, 229, .1);
+  border-radius: 30px;
+  background:
+    radial-gradient(90% 75% at 30% 18%, rgba(229, 138, 78, .16), transparent 62%),
+    radial-gradient(80% 70% at 82% 88%, rgba(169, 184, 126, .08), transparent 65%),
+    linear-gradient(160deg, #221812 0%, #130f0c 52%, #0b0907 100%);
+  box-shadow: 0 34px 80px rgba(0, 0, 0, .48), inset 0 1px 0 rgba(255, 255, 255, .06);
+  isolation: isolate;
+}
+
+.cook3d__stage::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, .28) 0%, transparent 18%, transparent 78%, rgba(0, 0, 0, .4) 100%),
+    radial-gradient(120% 90% at 50% 50%, transparent 55%, rgba(0, 0, 0, .35) 100%);
+}
+
+#cookCanvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.cook3d__badge {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 1px solid rgba(255, 240, 220, .14);
+  border-radius: 999px;
+  background: rgba(20, 15, 11, .52);
+  color: #f3e6d4;
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  backdrop-filter: blur(10px);
+}
+
+.cook3d__badge::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #e58a4e;
+  box-shadow: 0 0 14px rgba(229, 138, 78, .95);
+}
+
+.cook3d__hint {
+  position: absolute;
+  right: 20px;
+  bottom: 18px;
+  z-index: 3;
+  color: rgba(247, 239, 228, .55);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  letter-spacing: .08em;
+}
+
+.cook3d__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cook3d__step {
+  position: relative;
+  min-height: 58vh;
+  padding: 8px 0 28px 30px;
+  border-left: 1px solid var(--line);
+  opacity: .36;
+  transition: opacity .35s ease, border-color .35s ease;
+}
+
+.cook3d__step::before {
+  content: '';
+  position: absolute;
+  top: 13px;
+  left: -5px;
+  width: 9px;
+  height: 9px;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--paper-2);
+  transition: background .3s ease, border-color .3s ease, box-shadow .3s ease;
+}
+
+.cook3d__step.is-active {
+  border-left-color: var(--accent);
+  opacity: 1;
+}
+
+.cook3d__step.is-active::before {
+  border-color: var(--accent);
+  background: var(--accent);
+  box-shadow: 0 0 0 5px var(--accent-soft), 0 0 18px rgba(229, 138, 78, .6);
+}
+
+.cook3d__num {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--accent);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .18em;
+}
+
+.cook3d__step h3 {
+  margin: 0 0 8px;
+  color: var(--ink);
+  font-family: var(--font-display, 'Prata', serif);
+  font-size: clamp(22px, 2vw, 28px);
+  font-weight: 400;
+  letter-spacing: -.01em;
+  line-height: 1.16;
+}
+
+.cook3d__step p {
+  max-width: 390px;
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 14.5px;
+  line-height: 1.75;
+}
+
+.cook3d__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 11px 18px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  color: var(--accent);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background .25s ease, color .25s ease, transform .25s ease;
+}
+
+.cook3d__cta:hover {
+  background: var(--accent);
+  color: #17110c;
+  transform: translateY(-2px);
+}
+
+.cook3d--no-webgl .cook3d__stage {
+  background:
+    linear-gradient(180deg, rgba(12, 9, 7, .35), rgba(12, 9, 7, .85)),
+    url('images/menu/lunches/monday/borshch-sibirskiy-s-frikadelkami.webp') center / cover no-repeat;
+}
+
+.cook3d--no-webgl #cookCanvas {
+  display: none;
+}
+
+@media (max-width: 1024px) {
+  .cook3d__inner {
+    gap: 24px;
+  }
+}
+
+@media (max-width: 760px) {
+  .cook3d {
+    padding: 12px 18px 34px;
+  }
+
+  .cook3d__header {
+    margin-bottom: 20px;
+  }
+
+  .cook3d__header h2 {
+    font-size: clamp(28px, 7.4vw, 38px);
+  }
+
+  .cook3d__inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .cook3d__stage {
+    top: 10px;
+    z-index: 5;
+    height: 42vh;
+    min-height: 300px;
+    max-height: 420px;
+    border-radius: 22px;
+  }
+
+  .cook3d__badge {
+    top: 12px;
+    left: 12px;
+    padding: 6px 11px;
+    font-size: 9px;
+  }
+
+  .cook3d__hint {
+    display: none;
+  }
+
+  .cook3d__list {
+    margin-top: 16px;
+  }
+
+  .cook3d__step {
+    min-height: 46vh;
+    padding: 6px 0 22px 22px;
+  }
+
+  .cook3d__step h3 {
+    font-size: 22px;
+  }
+
+  .cook3d__step p {
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cook3d__step,
+  .cook3d__step::before,
+  .cook3d__cta {
+    transition: none;
+  }
+}
+
+.cook3d__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.cook3d__meta > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--field);
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .03em;
+}
+
+.cook3d__meta > .cook3d__time {
+  border-color: rgba(229, 138, 78, .38);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.cook3d__meta > .cook3d__time::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 10px rgba(229, 138, 78, .75);
+}
+
+@media (max-width: 760px) {
+  .cook3d__meta {
+    gap: 6px;
+    margin-top: 11px;
+  }
+
+  .cook3d__meta > span {
+    padding: 5px 10px;
+    font-size: 10.5px;
+  }
+}
+
+.cook3d__points {
+  display: grid;
+  gap: 7px;
+  max-width: 420px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cook3d__points li {
+  position: relative;
+  padding-left: 16px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.cook3d__points li::before {
+  content: '';
+  position: absolute;
+  top: .62em;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: .75;
+}
+
+@media (max-width: 760px) {
+  .cook3d__points {
+    gap: 6px;
+    margin-top: 10px;
+  }
+
+  .cook3d__points li {
+    font-size: 12.5px;
+  }
+}
+/* Шаг занимает всю высоту полосы: текст сверху, мета — у нижнего края */
+.cook3d__step {
+  display: flex;
+  flex-direction: column;
+}
+
+.cook3d__step .cook3d__meta {
+  margin-top: auto;
+  padding-top: 14px;
+}
+
+.cook3d__tip {
+  max-width: 420px;
+  margin: 12px 0 0;
+  padding: 10px 13px;
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--accent);
+  border-radius: 10px;
+  background: var(--field);
+  color: var(--ink-2);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+.cook3d__tip strong {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+@media (max-width: 760px) {
+  .cook3d__tip {
+    margin-top: 10px;
+    padding: 9px 11px;
+    font-size: 12px;
+  }
+
+  .cook3d__step .cook3d__meta {
+    padding-top: 12px;
+  }
+}
+@media (min-width: 761px) {
+  .cook3d__list {
+    padding-bottom: 34vh;
+  }
+}
+
+/* Пропуск 3D-анимации */
+.cook3d__skip {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border: 1px solid rgba(255, 240, 220, .16);
+  border-radius: 999px;
+  background: rgba(20, 15, 11, .56);
+  color: #f3e6d4;
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: .12em;
+  line-height: 1.2;
+  text-decoration: none;
+  text-transform: uppercase;
+  backdrop-filter: blur(10px);
+  transition: background .25s ease, border-color .25s ease, color .25s ease, transform .25s ease;
+}
+
+.cook3d__skip:hover {
+  border-color: rgba(229, 138, 78, .95);
+  background: #e58a4e;
+  color: #17110c;
+  transform: translateY(-1px);
+}
+
+.cook3d__skip:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(229, 138, 78, .35);
+}
+
+.cook3d__skip svg {
+  width: 12px;
+  height: 12px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cook3d__skip-short {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .cook3d__skip {
+    top: 12px;
+    right: 12px;
+    padding: 6px 11px;
+    font-size: 9px;
+    letter-spacing: .1em;
+  }
+
+  .cook3d__skip-full {
+    display: none;
+  }
+
+  .cook3d__skip-short {
+    display: inline;
+  }
+
+  .cook3d__skip svg {
+    width: 11px;
+    height: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cook3d__skip {
+    transition: none;
+  }
+}
