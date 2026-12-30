@@ -6,6 +6,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const products = window.LUNCH_DATA?.products ?? [];
   const currentUser = Store.getUser();
   const SAVE_PREFIX = 'checkout_saved_';
+  const escapeCheckoutHtml = (value) => String(value ?? '').replace(/[&<>"']/g, (ch) => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+  }[ch]));
 
   function applyCustomOption(dropdown, option) {
     if (!dropdown || !option) return;
@@ -16,7 +19,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const icon = option.querySelector('.pay-ico');
     const label = option.querySelector('.pay-label');
     if (icon && label) {
-      selectedText.innerHTML = icon.outerHTML + '<span class="pay-label">' + label.textContent + '</span>';
+      selectedText.replaceChildren();
+      selectedText.appendChild(icon.cloneNode(true));
+      const labelSpan = document.createElement('span');
+      labelSpan.className = 'pay-label';
+      labelSpan.textContent = label.textContent || '';
+      selectedText.appendChild(labelSpan);
     } else {
       selectedText.textContent = option.textContent.trim();
     }
@@ -106,15 +114,17 @@ document.addEventListener('DOMContentLoaded', () => {
         const p = products.find(x => String(x.id) === String(item.id));
         if (!p) return '';
 
-        const sum = p.price * item.qty;
+        const qty = Number(item.qty) || 0;
+        const price = Number(p.price) || 0;
+        const sum = price * qty;
         totalSum += sum;
-        totalWeightGrams += parseWeight(p.weight) * item.qty;
+        totalWeightGrams += parseWeight(p.weight) * qty;
 
         return `
           <tr>
-            <td>${p.name}</td>
-            <td>${item.qty}</td>
-            <td>${p.price} ₽</td>
+            <td>${escapeCheckoutHtml(p.name)}</td>
+            <td>${qty}</td>
+            <td>${price} ₽</td>
             <td>${sum} ₽</td>
           </tr>
         `;

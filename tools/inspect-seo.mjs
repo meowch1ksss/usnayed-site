@@ -23,6 +23,7 @@ for (const file of htmlFiles) {
   const noindex = /noindex/i.test(robots);
   const isError = /^(403|404|500|maintenance)\.html$/.test(file);
   const isService = /^admin/.test(file);
+  const expectedPath = file === 'index.html' ? '/' : '/' + file.replace(/\.html$/, '');
 
   if (!title) issues.push(`${file}: нет <title>`);
   else if (title.length > 75) warnings.push(`${file}: title ${title.length} симв.`);
@@ -30,6 +31,7 @@ for (const file of htmlFiles) {
   if (desc && desc.length > 175) warnings.push(`${file}: description ${desc.length} симв.`);
   if (!canonical && !isError && !isService) warnings.push(`${file}: нет canonical`);
   if (canonical && !canonical.startsWith(SITE)) issues.push(`${file}: canonical не на ${SITE}`);
+  if (canonical && canonical !== SITE + expectedPath) issues.push(`${file}: canonical не совпадает с URL страницы (${canonical})`);
   if (!lang) issues.push(`${file}: не указан lang="ru"`);
   if (h1s !== 1 && !isService) warnings.push(`${file}: <h1> найден ${h1s} раз`);
   if (!noindex && !isError && !isService) publicPages.push({ file, canonical });
@@ -63,7 +65,7 @@ if (!robotsTxt) issues.push('нет robots.txt');
 if (!robotsTxt.includes('Sitemap: https://usnayed-site.pages.dev/sitemap.xml')) issues.push('robots.txt не ссылается на sitemap');
 
 for (const page of publicPages) {
-  const urlPath = page.file === 'index.html' ? '/' : `/${page.file}`;
+  const urlPath = page.file === 'index.html' ? '/' : '/' + page.file.replace(/\.html$/, '');
   if (!sitemap.includes(`<loc>${SITE}${urlPath}</loc>`)) issues.push(`${page.file}: публичная страница отсутствует в sitemap.xml`);
 }
 

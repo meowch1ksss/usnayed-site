@@ -8,13 +8,13 @@
   <!-- seo:start -->
   <meta name="description" content="Личный кабинет «У нас обед»: контактные данные, адреса доставки и настройки профиля.">
   <meta name="robots" content="noindex, follow">
-  <link rel="canonical" href="https://usnayed-site.pages.dev/profile.html">
+  <link rel="canonical" href="https://usnayed-site.pages.dev/profile">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="У нас обед">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:title" content="Профиль — У нас обед">
   <meta property="og:description" content="Личный кабинет «У нас обед»: контактные данные, адреса доставки и настройки профиля.">
-  <meta property="og:url" content="https://usnayed-site.pages.dev/profile.html">
+  <meta property="og:url" content="https://usnayed-site.pages.dev/profile">
   <meta property="og:image" content="https://usnayed-site.pages.dev/images/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -41,14 +41,11 @@
   <link rel="stylesheet" href="css/footer.css">
 
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-
   <script src="js/config.js"></script>
   <script src="js/store.js"></script>
   <script src="js/site.js?v=4" defer></script>
   <script src="js/doc-redirect.js?v=1" defer></script>
-  <script src="js/profile.js?v=2" defer></script>
+  <script src="js/profile.js?v=3" defer></script>
   <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="css/warm.css">
   <script src="js/prefs.js"></script>
@@ -124,13 +121,6 @@
         </form>
         <p class="auth-switch">Нет аккаунта? <a href="#" id="showRegister">Зарегистрироваться</a></p>
 
-        <div class="social-login-separator"><span>или войти через</span></div>
-        <div class="social-buttons">
-          <button type="button" class="social-btn gmail" style="grid-column: 1 / -1; justify-content: center; z-index: 10;">
-            <svg viewBox="0 0 24 24"><path fill="#EA4335" d="M12 11.5 3 5.2v13.3h3v-9l6 4.5 6-4.5v9h3V5.2l-9 6.3Z"/></svg>
-            Войти через Google
-          </button>
-        </div>
       </div>
 
 
@@ -161,13 +151,6 @@
           <button type="submit" class="button button-primary" style="width: 100%; margin-top: 15px;">Создать аккаунт</button>
         </form>
         <p class="auth-switch">Уже есть аккаунт? <a href="#" id="showLogin">Войти</a></p>
-        <div class="social-login-separator"><span>или войти через</span></div>
-        <div class="social-buttons">
-          <button type="button" class="social-btn gmail" style="grid-column: 1 / -1; justify-content: center; z-index: 10;">
-            <svg viewBox="0 0 24 24"><path fill="#EA4335" d="M12 11.5 3 5.2v13.3h3v-9l6 4.5 6-4.5v9h3V5.2l-9 6.3Z"/></svg>
-            Войти через Google
-          </button>
-        </div>
       </div>
 
 

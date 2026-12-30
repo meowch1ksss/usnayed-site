@@ -1,0 +1,33 @@
+# Локальные секреты и окружение
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+.wrangler/
+.CF_PAGES/
+
+# Ключи, сертификаты и резервные копии
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+*.bak
+
+# Зависимости и кэш
+node_modules/
+.npm/
+.cache/
+dist/
+
+# Локальные артефакты проверок
+.audit/
+*.log
+
+# ОС и редакторы
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/

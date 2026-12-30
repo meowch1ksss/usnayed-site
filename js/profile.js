@@ -45,8 +45,12 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!toastContainer) return;
     const toast = document.createElement('div');
     toast.className = `toast ${type}`;
-    const icon = type === 'success' ? '✓' : '!';
-    toast.innerHTML = `<div class="toast-icon">${icon}</div><div>${message}</div>`;
+    const icon = document.createElement('div');
+    icon.className = 'toast-icon';
+    icon.textContent = type === 'success' ? '✓' : '!';
+    const text = document.createElement('div');
+    text.textContent = String(message ?? '');
+    toast.append(icon, text);
     toastContainer.appendChild(toast);
     setTimeout(() => {
       toast.classList.add('hiding');
@@ -350,84 +354,11 @@ document.addEventListener('DOMContentLoaded', () => {
       Store.clearUser();
       Store.clearToken();
 
-      if (window.supabaseClient) {
-        try { await window.supabaseClient.auth.signOut(); } catch (e) { console.error(e); }
-      }
-
       showToast('Вы вышли из аккаунта', 'success');
       updateUI();
     });
   }
 
-  const SUPABASE_URL = 'https://jaotffxttfwkzueivmru.supabase.co';
-  const SUPABASE_ANON_KEY = 'sb_publishable_J0eXhuE8bJd3Vz1eGWxnFQ_JOO1f_p9';
-
-  if (window.supabase && !window.supabaseClient) {
-    window.supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-  }
-
-  document.querySelectorAll('.social-btn').forEach(btn => {
-    btn.addEventListener('click', async (e) => {
-      e.preventDefault();
-      if (!window.supabaseClient) {
-        showToast('Ошибка: Библиотека Supabase не загружена.', 'error');
-        return;
-      }
-      try {
-        const { error } = await window.supabaseClient.auth.signInWithOAuth({
-          provider: 'google',
-          options: { redirectTo: 'https://usnayed-site.pages.dev/profile.html' }
-        });
-        if (error) throw error;
-      } catch (err) {
-        showToast(`Ошибка входа: ${err.message}`, 'error');
-      }
-    });
-  });
-
-  async function checkSocialSession() {
-    if (!window.supabaseClient) return;
-    try {
-      const { data: { session } } = await window.supabaseClient.auth.getSession();
-      if (session && session.user) {
-        const user = session.user;
-        const email = user.email;
-        const name = user.user_metadata.full_name || user.user_metadata.name || 'Пользователь';
-
-        const nameParts = name.split(' ');
-        const firstName = nameParts[0] || 'Пользователь';
-        const lastName = nameParts[1] || '';
-
-
-        const res = await fetch(APP_CONFIG.API_BASE + '/api/auth/google', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email, firstName, lastName })
-        });
-
-        if (res.ok) {
-          const data = await res.json();
-          Store.setToken(data.token);
-          Store.setUser(data.user);
-          currentUser = data.user;
-
-          if (window.location.hash.includes('access_token')) {
-            showToast('Вы успешно вошли через Google!', 'success');
-          }
-          updateUI();
-        } else {
-          console.error('Ошибка авторизации через Google на нашем сервере');
-          showToast('Ошибка синхронизации профиля Google', 'error');
-        }
-
-        if (window.location.hash) window.history.replaceState(null, null, window.location.pathname);
-      }
-    } catch (err) {
-      console.error('Ошибка проверки сессии Google:', err);
-    }
-  }
-
-  checkSocialSession();
   updateUI();
 
   document.querySelectorAll('form').forEach(f => {

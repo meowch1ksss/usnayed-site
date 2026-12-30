@@ -27,7 +27,7 @@ const PAGES = {
   'menu.html': {
     title: 'Меню столовой «У нас обед» — завтраки и обеды в офис',
     desc: 'Меню столовой «У нас обед»: завтраки, обеды в офис, комплексные обеды и банкеты. Состав, вес и цены блюд на каждый день недели.',
-    url: '/menu.html',
+    url: '/menu',
     priority: '0.9',
     changefreq: 'daily',
     schemaType: 'CollectionPage',
@@ -35,7 +35,7 @@ const PAGES = {
   'delivery.html': {
     title: 'Доставка и оплата обедов в офис — У нас обед',
     desc: 'Доставка и оплата обедов в офисы Ростова-на-Дону, Аксая и Батайска: зоны, сроки, способы оплаты. Приём заказов до 13:30 следующего дня.',
-    url: '/delivery.html',
+    url: '/delivery',
     priority: '0.8',
     changefreq: 'monthly',
     schemaType: 'WebPage',
@@ -44,7 +44,7 @@ const PAGES = {
   'organizations.html': {
     title: 'Обеды для организаций и офисов — У нас обед',
     desc: 'Питание для организаций: комплексные обеды в офис, банкеты и фуршеты в Ростове-на-Дону. Подбор меню и расчёт стоимости для коллектива.',
-    url: '/organizations.html',
+    url: '/organizations',
     priority: '0.8',
     changefreq: 'monthly',
     schemaType: 'WebPage',
@@ -53,7 +53,7 @@ const PAGES = {
   'about.html': {
     title: 'О компании «У нас обед» — домашняя столовая в Батайске',
     desc: 'О компании «У нас обед»: домашняя столовая в Батайске, доставка обедов в офисы Ростова-на-Дону. Свежие продукты и меню на каждый день.',
-    url: '/about.html',
+    url: '/about',
     priority: '0.6',
     changefreq: 'monthly',
     schemaType: 'AboutPage',
@@ -61,7 +61,7 @@ const PAGES = {
   'contacts.html': {
     title: 'Контакты столовой «У нас обед» — Батайск, Ростов-на-Дону',
     desc: 'Контакты «У нас обед»: Батайск, Производственная ул., 8. Телефоны 8 (918) 564-72-12 и 8 (863) 311-32-12. Работаем Пн–Пт 8:30–15:00.',
-    url: '/contacts.html',
+    url: '/contacts',
     priority: '0.6',
     changefreq: 'monthly',
     schemaType: 'ContactPage',
@@ -69,7 +69,7 @@ const PAGES = {
   'licenses.html': {
     title: 'Лицензии и правовая информация — У нас обед',
     desc: 'Лицензии и правовая информация сайта «У нас обед»: разрешения на шрифты и материалы, документы PDF и перечень сторонних сервисов.',
-    url: '/licenses.html',
+    url: '/licenses',
     priority: '0.4',
     changefreq: 'monthly',
     schemaType: 'WebPage',
@@ -77,7 +77,7 @@ const PAGES = {
   'privacy.html': {
     title: 'Политика конфиденциальности — У нас обед',
     desc: 'Политика конфиденциальности сайта «У нас обед»: какие персональные данные собираются при заказе, с какой целью и как они защищаются.',
-    url: '/privacy.html',
+    url: '/privacy',
     priority: '0.3',
     changefreq: 'yearly',
     schemaType: 'WebPage',
@@ -85,7 +85,7 @@ const PAGES = {
   'cookies.html': {
     title: 'Cookie — что это и как мы их используем | У нас обед',
     desc: 'Простое объяснение cookie и localStorage на сайте столовой «У нас обед»: какие данные хранятся в браузере и зачем они нужны.',
-    url: '/cookies.html',
+    url: '/cookies',
     priority: '0.3',
     changefreq: 'yearly',
     schemaType: 'WebPage',
@@ -93,43 +93,43 @@ const PAGES = {
   'cart.html': {
     title: 'Корзина — У нас обед',
     desc: 'Корзина заказа «У нас обед»: проверьте состав и количество блюд, итоговую сумму и переходите к оформлению доставки в офис.',
-    url: '/cart.html',
+    url: '/cart',
     robots: 'noindex, follow',
   },
   'checkout.html': {
     title: 'Оформление заказа — У нас обед',
     desc: 'Оформление заказа «У нас обед»: укажите контактные данные и удобное время доставки обедов в офис Ростова-на-Дону.',
-    url: '/checkout.html',
+    url: '/checkout',
     robots: 'noindex, follow',
   },
   'orders.html': {
     title: 'Мои заказы — У нас обед',
     desc: 'История заказов «У нас обед»: состав, суммы и статусы ваших обедов, повторный заказ в один клик.',
-    url: '/orders.html',
+    url: '/orders',
     robots: 'noindex, follow',
   },
   'favorites.html': {
     title: 'Избранное — У нас обед',
     desc: 'Избранные блюда «У нас обед»: сохраняйте понравившиеся обеды, чтобы заказать их снова в пару кликов.',
-    url: '/favorites.html',
+    url: '/favorites',
     robots: 'noindex, follow',
   },
   'profile.html': {
     title: 'Профиль — У нас обед',
     desc: 'Личный кабинет «У нас обед»: контактные данные, адреса доставки и настройки профиля.',
-    url: '/profile.html',
+    url: '/profile',
     robots: 'noindex, follow',
   },
   'org-account.html': {
     title: 'Кабинет юрлица — У нас обед',
     desc: 'Кабинет юрлица «У нас обед»: реквизиты организации, история заказов, счёт на оплату и повторный заказ обедов в офис.',
-    url: '/org-account.html',
+    url: '/org-account',
     robots: 'noindex, follow',
   },
   'admin.html': {
     title: 'Админ-панель — У нас обед',
     desc: 'Служебная страница администратора сайта «У нас обед».',
-    url: '/admin.html',
+    url: '/admin',
     robots: 'noindex, nofollow',
   },
 };
@@ -220,7 +220,7 @@ const RESTAURANT = {
     { '@type': 'ContactPoint', telephone: '+7-918-564-72-12', contactType: 'customer service', areaServed: 'RU', availableLanguage: 'ru' },
     { '@type': 'ContactPoint', telephone: '+7-863-311-32-12', contactType: 'customer service', areaServed: 'RU', availableLanguage: 'ru' },
   ],
-  hasMenu: `${SITE}/menu.html`,
+  hasMenu: `${SITE}/menu`,
 };
 
 const WEBSITE = {
@@ -232,7 +232,7 @@ const WEBSITE = {
   publisher: { '@id': `${SITE}/#restaurant` },
   potentialAction: {
     '@type': 'SearchAction',
-    target: { '@type': 'EntryPoint', urlTemplate: `${SITE}/menu.html?search={search_term_string}` },
+    target: { '@type': 'EntryPoint', urlTemplate: `${SITE}/menu?search={search_term_string}` },
     'query-input': 'required name=search_term_string',
   },
 };
@@ -259,11 +259,11 @@ function buildMenuSchema() {
 
   return {
     '@type': 'Menu',
-    '@id': `${SITE}/menu.html#menu`,
+    '@id': `${SITE}/menu#menu`,
     name: 'Меню столовой «У нас обед»',
     description: 'Завтраки, обеды в офис, комплексные обеды, банкеты и фуршеты на каждый день недели.',
     inLanguage: 'ru-RU',
-    url: `${SITE}/menu.html`,
+    url: `${SITE}/menu`,
     hasMenuSection: sections,
   };
 }

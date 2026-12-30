@@ -3,6 +3,9 @@
   const PER_PAGE = 7;
   const LS_NAME = "meowk_admin_name";
   const LS_AVATAR = "meowk_admin_avatar";
+  const AVATAR_MAX_BYTES = 2 * 1024 * 1024;
+  const AVATAR_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
+  const AVATAR_DATA_RE = /^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/;
 
   const list = document.querySelector("[data-orders]");
   const template = document.querySelector("#adminOrderTemplate");
@@ -45,7 +48,10 @@
   let tab = "dispatch";
   let inviteUrl = "";
   let profileName = localStorage.getItem(LS_NAME) || "";
-  let profileAvatar = localStorage.getItem(LS_AVATAR) || "";
+  let profileAvatar = (function () {
+    const stored = localStorage.getItem(LS_AVATAR) || "";
+    return AVATAR_DATA_RE.test(stored) ? stored : "";
+  })();
 
   const palette = ["#6ea8ff", "#ffcf5c", "#d8a0ff", "#35d07f", "#ff6b8b", "#38d0d0", "#f0a35c"];
   const stageLabels = { brief: "Бриф", design: "Дизайн", development: "Разработка", review: "Проверка", launch: "Запуск", support: "Поддержка", done: "Готово", paused: "Пауза", cancelled: "Отмена" };
@@ -398,12 +404,12 @@
     document.querySelectorAll("[data-admin-name]").forEach(function (el) { el.textContent = name; });
     const letter = initial(name);
     document.querySelectorAll("[data-admin-avatar]").forEach(function (el) {
-      if (profileAvatar) { el.style.backgroundImage = "url(" + profileAvatar + ")"; el.textContent = ""; }
+      if (profileAvatar && AVATAR_DATA_RE.test(profileAvatar)) { el.style.backgroundImage = "url(\"" + profileAvatar + "\")"; el.textContent = ""; }
       else { el.style.backgroundImage = "none"; el.textContent = letter; }
     });
     const prev = document.querySelector("[data-avatar-preview]");
     if (prev) {
-      if (profileAvatar) { prev.style.backgroundImage = "url(" + profileAvatar + ")"; prev.textContent = ""; }
+      if (profileAvatar && AVATAR_DATA_RE.test(profileAvatar)) { prev.style.backgroundImage = "url(\"" + profileAvatar + "\")"; prev.textContent = ""; }
       else { prev.style.backgroundImage = "none"; prev.textContent = letter; }
     }
     const input = document.querySelector("[data-name-input]");
@@ -416,6 +422,16 @@
   if (avatarFile) avatarFile.addEventListener("change", function () {
     const file = avatarFile.files && avatarFile.files[0];
     if (!file) return;
+    if (!AVATAR_TYPES.has(file.type)) {
+      avatarFile.value = "";
+      setSaved("Only JPG, PNG or WebP images are allowed.", true);
+      return;
+    }
+    if (file.size > AVATAR_MAX_BYTES) {
+      avatarFile.value = "";
+      setSaved("Image is too large. Maximum size is 2 MB.", true);
+      return;
+    }
     const reader = new FileReader();
     reader.onload = function () {
       const img = new Image();
@@ -427,11 +443,25 @@
         const scale = Math.max(size / img.width, size / img.height);
         const w = img.width * scale, h = img.height * scale;
         ctx.drawImage(img, (size - w) / 2, (size - h) / 2, w, h);
-        profileAvatar = canvas.toDataURL("image/jpeg", 0.85);
+        const nextAvatar = canvas.toDataURL("image/jpeg", 0.85);
+        if (!AVATAR_DATA_RE.test(nextAvatar)) {
+          setSaved("Could not process the image.", true);
+          return;
+        }
+        profileAvatar = nextAvatar;
         applyProfile();
         setSaved("Avatar ready — press Save changes.");
       };
-      img.src = reader.result;
+      img.onerror = function () {
+        profileAvatar = "";
+        avatarFile.value = "";
+        setSaved("Could not read the image.", true);
+      };
+      img.src = String(reader.result);
+    };
+    reader.onerror = function () {
+      avatarFile.value = "";
+      setSaved("Could not read the file.", true);
     };
     reader.readAsDataURL(file);
   });

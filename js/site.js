@@ -144,21 +144,33 @@
     toast.style.transition = 'all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1)';
     toast.style.opacity = '0';
 
-    let iconHtml = '';
+    const iconBox = document.createElement('div');
     if (imageUrl) {
-      iconHtml = `<div style="width: 44px; height: 44px; border-radius: 8px; overflow: hidden; flex-shrink: 0; background: #222;"><img src="${imageUrl}" style="width: 100%; height: 100%; object-fit: cover;"></div>`;
+      iconBox.style.cssText = 'width: 44px; height: 44px; border-radius: 8px; overflow: hidden; flex-shrink: 0; background: #222;';
+      const img = document.createElement('img');
+      img.alt = '';
+      img.src = String(imageUrl);
+      img.style.cssText = 'width: 100%; height: 100%; object-fit: cover;';
+      iconBox.appendChild(img);
     } else {
       const bgColor = type === 'success' ? 'rgba(183, 255, 112, 0.2)' : 'rgba(255, 109, 120, 0.2)';
       const colColor = type === 'success' ? '#b7ff70' : '#ff6d78';
-      const iconChar = type === 'success' ? '✓' : '!';
-      iconHtml = `<div style="width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; flex-shrink: 0; background: ${bgColor}; color: ${colColor};">${iconChar}</div>`;
+      iconBox.style.cssText = `width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; flex-shrink: 0; background: ${bgColor}; color: ${colColor};`;
+      iconBox.textContent = type === 'success' ? '✓' : '!';
     }
 
-    toast.innerHTML = `
-      ${iconHtml}
-      <div style="line-height: 1.4; flex: 1; white-space: normal; word-wrap: break-word;">${message}</div>
-      <button class="toast-close" style="background: transparent; border: none; color: #888; font-size: 16px; cursor: pointer; padding: 4px; display: flex; align-items: center; justify-content: center; transition: color 0.2s; flex-shrink: 0;">✕</button>
-    `;
+    const messageBox = document.createElement('div');
+    messageBox.style.cssText = 'line-height: 1.4; flex: 1; white-space: normal; word-wrap: break-word;';
+    messageBox.textContent = String(message ?? '');
+
+    const closeBtn = document.createElement('button');
+    closeBtn.className = 'toast-close';
+    closeBtn.type = 'button';
+    closeBtn.setAttribute('aria-label', 'Закрыть уведомление');
+    closeBtn.style.cssText = 'background: transparent; border: none; color: #888; font-size: 16px; cursor: pointer; padding: 4px; display: flex; align-items: center; justify-content: center; transition: color 0.2s; flex-shrink: 0;';
+    closeBtn.textContent = '✕';
+
+    toast.append(iconBox, messageBox, closeBtn);
 
     region.appendChild(toast);
 
@@ -388,7 +400,7 @@
 
     const reviewCardHtml = (rev, cloned) => `
         <article class="review-card"${cloned ? ' aria-hidden="true"' : ''}>
-          <div class="review-stars">${rev.stars || '★★★★★'}</div>
+          <div class="review-stars">${escapeHTML(rev.stars || '★★★★★')}</div>
           <blockquote>${escapeHTML(rev.text || '')}</blockquote>
           <strong>— ${escapeHTML(rev.name || 'Гость')}</strong>
         </article>`;

@@ -1,3 +1,9 @@
+function escapeAdminPrintHtml(value) {
+  return String(value ?? '').replace(/[&<>"']/g, (ch) => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+  }[ch]));
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   const currentUser = Store.getUser();
   const accessDenied = document.getElementById('accessDenied');
@@ -221,7 +227,7 @@ document.addEventListener('DOMContentLoaded', () => {
               <span class="admin-order-date">${o.date ? new Date(o.date).toLocaleString('ru-RU') : '—'}</span>
             </div>
             <div class="admin-order-price">
-              ${o.total || 0} ₽ <span class="arrow">▼</span>
+              ${escapeHTML(o.total ?? 0)} ₽ <span class="arrow">▼</span>
             </div>
           </div>
 
@@ -245,7 +251,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 </div>
 
                 <div style="margin-top: 20px; text-align: right;">
-                  <button class="admin-btn admin-btn-primary" onclick="printOrder('${escapeAttr(o.number)}')" style="font-size: 13px; padding: 8px 16px;">
+                  <button type="button" class="admin-btn admin-btn-primary" data-print-order="${escapeAttr(o.number)}" style="font-size: 13px; padding: 8px 16px;">
                     🖨 Распечатать чек
                   </button>
                 </div>
@@ -256,6 +262,10 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
         `;
       }).join('');
+
+      tabContent.querySelectorAll('[data-print-order]').forEach((btn) => {
+        btn.addEventListener('click', () => window.printOrder(btn.dataset.printOrder));
+      });
 
       const clearBtn = document.getElementById('clearAllOrdersBtn');
       const confirmOverlay = document.getElementById('confirmOverlay');
@@ -334,7 +344,7 @@ document.addEventListener('DOMContentLoaded', () => {
               <h3 style="display: inline-block; margin: 0;">${escapeHTML(r.name || 'Гость')}</h3>
               ${statusBadge}
             </div>
-            <button class="admin-btn admin-btn-danger" onclick="deleteReview('${escapeAttr(r.id)}')" style="font-size: 12px; padding: 6px 12px;">
+            <button type="button" class="admin-btn admin-btn-danger" data-review-delete="${escapeAttr(r.id)}" style="font-size: 12px; padding: 6px 12px;">
               🗑 Удалить
             </button>
           </div>
@@ -356,6 +366,12 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   tabContent.addEventListener('click', async (e) => {
+    const deleteBtn = e.target.closest('[data-review-delete]');
+    if (deleteBtn) {
+      if (typeof window.deleteReview === 'function') window.deleteReview(deleteBtn.dataset.reviewDelete);
+      return;
+    }
+
     const btn = e.target.closest('[data-review-action]');
     if (!btn) return;
 
@@ -451,9 +467,37 @@ document.addEventListener('DOMContentLoaded', () => {
 
     let pendingFiles = [];
 
+    const MAX_MENU_FILE_SIZE = 10 * 1024 * 1024;
+    const ALLOWED_MENU_FILE_RE = /\.(json|csv|txt|xlsx|xls|docx|doc|png|jpe?g|webp)$/i;
+
     function showStatus(msg, type) {
       status.textContent = msg;
       status.className = `admin-status show ${type}`;
+    }
+
+    function acceptFiles(fileList) {
+      const files = Array.from(fileList || []);
+      if (!files.length) {
+        pendingFiles = [];
+        return false;
+      }
+      for (const file of files) {
+        if (!ALLOWED_MENU_FILE_RE.test(file.name || '')) {
+          pendingFiles = [];
+          fileInput.value = '';
+          showStatus('Недопустимый тип файла. Разрешены JSON, CSV, TXT, XLSX, DOCX, PNG, JPG и WebP.', 'error');
+          return false;
+        }
+        if (file.size > MAX_MENU_FILE_SIZE) {
+          pendingFiles = [];
+          fileInput.value = '';
+          showStatus('Файл больше 10 МБ. Уменьшите его размер и попробуйте снова.', 'error');
+          return false;
+        }
+      }
+      pendingFiles = files;
+      showStatus(`Выбран файл: ${files[0].name}`, 'success');
+      return true;
     }
 
     dropzone.addEventListener('click', () => fileInput.click());
@@ -465,12 +509,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }));
     dropzone.addEventListener('drop', e => {
       e.preventDefault();
-      const files = Array.from(e.dataTransfer.files);
-      if (files.length) { pendingFiles = files; showStatus(`Выбран файл: ${files[0].name}`, 'success'); }
+      acceptFiles(e.dataTransfer.files);
     });
     fileInput.addEventListener('change', () => {
-      const files = Array.from(fileInput.files);
-      if (files.length) { pendingFiles = files; showStatus(`Выбран файл: ${files[0].name}`, 'success'); }
+      acceptFiles(fileInput.files);
     });
 
     processBtn.addEventListener('click', async () => {
@@ -530,23 +572,32 @@ document.addEventListener('DOMContentLoaded', () => {
 
 window.printOrder = function(orderNumber) {
   const orders = window.ordersData || [];
-  const order = orders.find(o => o.number === orderNumber);
+  const order = orders.find(o => String(o.number) === String(orderNumber));
   if (!order) return;
 
   const printWindow = window.open('', '_blank', 'width=700,height=800');
+  if (!printWindow) {
+    if (typeof window.showToast === 'function') window.showToast('Разрешите всплывающие окна, чтобы напечатать чек', 'error');
+    return;
+  }
+
   const allProducts = window.LUNCH_DATA ? window.LUNCH_DATA.products : [];
+  const e = (value) => escapeAdminPrintHtml(value);
 
   let itemsHtml = (order.items || []).map(i => {
     const prod = allProducts.find(p => String(p.id) === String(i.id));
     const weight = prod ? prod.weight : '—';
+    const qty = Number(i.qty) || 0;
+    const price = Number(i.price) || 0;
     return `
     <tr>
-      <td style="padding: 10px 8px; border-bottom: 1px solid #ccc;">${i.name}</td>
-      <td style="padding: 10px 8px; border-bottom: 1px solid #ccc; text-align: center;">${weight}</td>
-      <td style="padding: 10px 8px; border-bottom: 1px solid #ccc; text-align: center;">${i.qty} шт.</td>
-      <td style="padding: 10px 8px; border-bottom: 1px solid #ccc; text-align: right;">${i.price * i.qty} ₽</td>
+      <td style="padding: 10px 8px; border-bottom: 1px solid #ccc;">${e(i.name ?? '')}</td>
+      <td style="padding: 10px 8px; border-bottom: 1px solid #ccc; text-align: center;">${e(weight)}</td>
+      <td style="padding: 10px 8px; border-bottom: 1px solid #ccc; text-align: center;">${qty} шт.</td>
+      <td style="padding: 10px 8px; border-bottom: 1px solid #ccc; text-align: right;">${price * qty} ₽</td>
     </tr>
-  `}).join('');
+  `;
+  }).join('');
 
   let detailsHtml = '';
   const isJur = (order.payerType || order.payer_type || '').includes('Юр');
@@ -556,37 +607,41 @@ window.printOrder = function(orderNumber) {
     try {
       const rawData = order.companyData || order.company_data;
       c = typeof rawData === 'string' ? JSON.parse(rawData) : rawData || {};
-    } catch(e) { console.error('Ошибка парсинга', e); }
+    } catch (err) { console.error('Ошибка парсинга', err); }
 
     detailsHtml = `
       <div><strong>Тип:</strong> Юридическое лицо</div>
-      <div><strong>Компания:</strong> ${order.name || '—'}</div>
-      <div><strong>Контактное лицо:</strong> ${c.contactPerson || '—'}</div>
-      <div><strong>Телефон:</strong> ${order.phone || '—'}</div>
-      <div><strong>Факс:</strong> ${c.fax || '—'}</div>
-      <div><strong>Юридический адрес:</strong> ${c.legalAddress || '—'}</div>
-      <div><strong>ИНН:</strong> ${c.inn || '—'}</div>
-      <div><strong>КПП:</strong> ${c.kpp || '—'}</div>
-      <div><strong>Email:</strong> ${order.email || '—'}</div>
+      <div><strong>Компания:</strong> ${e(order.name || '—')}</div>
+      <div><strong>Контактное лицо:</strong> ${e(c.contactPerson || '—')}</div>
+      <div><strong>Телефон:</strong> ${e(order.phone || '—')}</div>
+      <div><strong>Факс:</strong> ${e(c.fax || '—')}</div>
+      <div><strong>Юридический адрес:</strong> ${e(c.legalAddress || '—')}</div>
+      <div><strong>ИНН:</strong> ${e(c.inn || '—')}</div>
+      <div><strong>КПП:</strong> ${e(c.kpp || '—')}</div>
+      <div><strong>Email:</strong> ${e(order.email || '—')}</div>
     `;
   } else {
     detailsHtml = `
       <div><strong>Тип:</strong> Физическое лицо</div>
-      <div><strong>ФИО:</strong> ${order.name || '—'}</div>
-      <div><strong>Телефон:</strong> ${order.phone || '—'}</div>
-      <div><strong>Email:</strong> ${order.email || '—'}</div>
+      <div><strong>ФИО:</strong> ${e(order.name || '—')}</div>
+      <div><strong>Телефон:</strong> ${e(order.phone || '—')}</div>
+      <div><strong>Email:</strong> ${e(order.email || '—')}</div>
     `;
   }
 
   const deliveryTimeStr = order.deliveryTime || order.delivery_time || '—';
   const paymentStr = order.paymentMethod === 'bank' ? 'Банковский перевод' : (order.paymentMethod === 'sber' ? 'Сбербанк (перевод)' : 'Наличные');
   const deliveryMethodStr = order.deliveryMethod === 'pickup' ? 'Самовывоз' : 'Курьером';
-  const orderDate = new Date(order.date).toLocaleString('ru-RU');
+  const orderDateValue = new Date(order.date);
+  const orderDate = Number.isNaN(orderDateValue.getTime()) ? '—' : orderDateValue.toLocaleString('ru-RU');
+  const orderNumberSafe = e(order.number || '—');
+  const orderTotal = Number(order.total) || 0;
 
   printWindow.document.write(`
-    <html>
+    <html lang="ru">
       <head>
-        <title>Чек ${order.number}</title>
+        <meta charset="utf-8">
+        <title>Чек ${orderNumberSafe}</title>
         <style>
           body { font-family: 'Arial', sans-serif; padding: 30px; color: #000; max-width: 700px; margin: 0 auto; }
           h1 { font-size: 22px; text-align: center; margin-bottom: 5px; text-transform: uppercase; letter-spacing: 1px;}
@@ -603,15 +658,15 @@ window.printOrder = function(orderNumber) {
       </head>
       <body>
         <h1>Накладная на заказ</h1>
-        <div class="subtitle">Заказ №${order.number} от ${orderDate}</div>
+        <div class="subtitle">Заказ №${orderNumberSafe} от ${e(orderDate)}</div>
 
         <div class="info-block">
           ${detailsHtml}
-          <div><strong>Адрес доставки:</strong> г. ${order.city || '—'}, ${order.address || '—'}</div>
-          <div><strong>Время доставки:</strong> ${deliveryTimeStr}</div>
-          <div><strong>Тип доставки:</strong> ${deliveryMethodStr}</div>
-          <div><strong>Вид оплаты:</strong> ${paymentStr}</div>
-          ${order.comment ? `<div><strong>Комментарий:</strong> ${order.comment}</div>` : ''}
+          <div><strong>Адрес доставки:</strong> г. ${e(order.city || '—')}, ${e(order.address || '—')}</div>
+          <div><strong>Время доставки:</strong> ${e(deliveryTimeStr)}</div>
+          <div><strong>Тип доставки:</strong> ${e(deliveryMethodStr)}</div>
+          <div><strong>Вид оплаты:</strong> ${e(paymentStr)}</div>
+          ${order.comment ? `<div><strong>Комментарий:</strong> ${e(order.comment)}</div>` : ''}
         </div>
 
         <table>
@@ -629,7 +684,7 @@ window.printOrder = function(orderNumber) {
         </table>
 
         <div class="total-row">
-          Итого к оплате: ${order.total} ₽
+          Итого к оплате: ${orderTotal} ₽
         </div>
 
         <div class="footer">
