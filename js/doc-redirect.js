@@ -17,6 +17,11 @@
       kind: 'licenses',
       title: 'Лицензии и шрифты',
       icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>'
+    },
+    'documents.html': {
+      kind: 'documents',
+      title: 'Документы',
+      icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>'
     }
   };
 
