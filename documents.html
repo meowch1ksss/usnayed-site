@@ -54,7 +54,8 @@
   <script src="js/prefs.js"></script>
   <link rel="stylesheet" href="css/meowk-badge.css">
   <link rel="stylesheet" href="css/atelier.css?v=12">
-  <link rel="stylesheet" href="css/licenses-docs.css?v=1">
+  <link rel="stylesheet" href="css/documents.css?v=1">
+  <script src="js/documents.js?v=1" defer></script>
 </head>
 <body>
   <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
@@ -105,163 +106,594 @@
     </nav>
   </header>
 
-  <main class="page-section page-shell privacy-page">
+  <main class="page-section page-shell privacy-page docs-page">
     <div class="section-center">
       <span class="eyebrow section-pill">У нас обед</span>
       <h1>Документы</h1>
-      <p class="section-subtitle">условия, согласия и лицензии</p>
+      <p class="section-subtitle">читайте прямо на сайте или открывайте в PDF</p>
       <p class="privacy-stamp">Редакция от 30 декабря 2026 года</p>
     </div>
 
-    <div class="privacy-wrap">
-      <aside class="privacy-nav">
-        <p class="privacy-nav-title">Содержание</p>
-        <ol class="privacy-toc">
-          <li><a href="#d1"><span>01</span> Условия пользования</a></li>
-          <li><a href="#d2"><span>02</span> Согласие на обработку ПД</a></li>
-          <li><a href="#d3"><span>03</span> Договор для организаций</a></li>
-          <li><a href="#d4"><span>04</span> Разрешения и лицензии</a></li>
-          <li><a href="#d5"><span>05</span> Политики сайта</a></li>
-          <li><a href="#d6"><span>06</span> Контакты</a></li>
-        </ol>
-        <a class="privacy-back" href="index.html">← На главную</a>
+    <div class="docs-app" data-docs>
+      <aside class="docs-side">
+        <p class="docs-side-title">Документы</p>
+        <nav class="docs-list" aria-label="Список документов">
+          <a class="docs-item is-active" href="#usloviya" data-doc-link="usloviya">
+            <span class="docs-item-num">01</span>
+            <span class="docs-item-body">
+              <span class="docs-item-title">Условия пользования сайтом</span>
+              <span class="docs-item-meta">№ 03/2026 · 30.12.2026</span>
+            </span>
+          </a>
+          <a class="docs-item" href="#soglasie" data-doc-link="soglasie">
+            <span class="docs-item-num">02</span>
+            <span class="docs-item-body">
+              <span class="docs-item-title">Согласие на обработку персональных данных</span>
+              <span class="docs-item-meta">№ 04/2026 · 30.12.2026</span>
+            </span>
+          </a>
+          <a class="docs-item" href="#dogovor" data-doc-link="dogovor">
+            <span class="docs-item-num">03</span>
+            <span class="docs-item-body">
+              <span class="docs-item-title">Договор на доставку обедов для организаций</span>
+              <span class="docs-item-meta">№ 05/2026 · 30.12.2026</span>
+            </span>
+          </a>
+          <a class="docs-item" href="#shifty" data-doc-link="shifty">
+            <span class="docs-item-num">04</span>
+            <span class="docs-item-body">
+              <span class="docs-item-title">Разрешение на использование шрифтов MEOWK</span>
+              <span class="docs-item-meta">№ 01/2026 · 29.12.2026</span>
+            </span>
+          </a>
+          <a class="docs-item" href="#materialy" data-doc-link="materialy">
+            <span class="docs-item-num">05</span>
+            <span class="docs-item-body">
+              <span class="docs-item-title">Разрешение на использование материалов сайта</span>
+              <span class="docs-item-meta">№ 02/2026 · 29.12.2026</span>
+            </span>
+          </a>
+          <a class="docs-item" href="#reestr" data-doc-link="reestr">
+            <span class="docs-item-num">06</span>
+            <span class="docs-item-body">
+              <span class="docs-item-title">Реестр лицензий и сторонних компонентов</span>
+              <span class="docs-item-meta">Редакция · 29.12.2026</span>
+            </span>
+          </a>
+        </nav>
+        <div class="docs-side-foot">
+          <a class="docs-side-link" href="privacy.html">Политика конфиденциальности</a>
+          <a class="docs-side-link" href="cookies.html">Политика использования cookie</a>
+          <a class="docs-side-link" href="licenses.html">Лицензии и шрифты</a>
+          <a class="docs-back" href="index.html">← На главную</a>
+        </div>
       </aside>
 
-      <div class="privacy-doc">
-        <section class="privacy-card" id="d1">
-          <span class="privacy-num">01</span>
-          <h3>Условия пользования сайтом</h3>
-          <p>Правила работы сайта «У нас обед»: оформление заказа, доставка, личный кабинет, отзывы и ответственность. Дополняют Политику конфиденциальности.</p>
-          <div class="license-docs-grid">
-            <article class="license-doc-card">
-              <span class="license-doc-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
-              </span>
-              <div class="license-doc-body">
-                <span class="license-doc-kicker">№ 03/2026 · 30.12.2026</span>
-                <h4>Условия пользования сайтом</h4>
-                <p>Заказ и доставка, личный кабинет, отзывы, ответственность и контакты.</p>
-                <div class="license-doc-actions">
-                  <a class="license-doc-primary" href="docs/usloviya-polzovaniya.pdf" target="_blank" rel="noopener">Скачать PDF</a>
-                  <a href="docs/usloviya-polzovaniya.html" target="_blank" rel="noopener">Открыть HTML</a>
-                </div>
-              </div>
-            </article>
-          </div>
-        </section>
+      <div class="docs-main">
+        <article class="doc-view is-active" id="usloviya" data-doc="usloviya">
+          <header class="doc-view-head">
+            <div class="doc-view-meta">
+              <span class="doc-view-kicker">Документ № 03/2026 · 30 декабря 2026 г.</span>
+              <h2 class="doc-view-title">Условия пользования сайтом</h2>
+              <p class="doc-view-sub">Сайт «У нас обед» · usnayed-site.pages.dev</p>
+            </div>
+            <div class="doc-view-actions">
+              <a class="doc-pdf-btn" href="docs/usloviya-polzovaniya.pdf" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v5h5"/><path d="M9 14h6M9 17h4"/></svg>
+                Открыть в PDF
+              </a>
+              <button class="doc-print-btn" type="button" data-doc-print>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V4h10v5"/><rect x="5" y="9" width="14" height="7" rx="2"/><path d="M7 16h10v4H7z"/></svg>
+                Печать
+              </button>
+            </div>
+          </header>
 
-        <section class="privacy-card" id="d2">
-          <span class="privacy-num">02</span>
-          <h3>Согласие на обработку персональных данных</h3>
-          <p>Шаблон для подписания: какие данные обрабатываются, с какой целью и как отозвать согласие.</p>
-          <div class="license-docs-grid">
-            <article class="license-doc-card">
-              <span class="license-doc-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4.5 3 7.8 7 9 4-1.2 7-4.5 7-9V6l-7-3Z"/><circle cx="12" cy="11" r="2.3"/><path d="M8.5 16.5c.7-1.5 2-2.3 3.5-2.3s2.8.8 3.5 2.3"/></svg>
-              </span>
-              <div class="license-doc-body">
-                <span class="license-doc-kicker">№ 04/2026 · 30.12.2026</span>
-                <h4>Согласие на обработку персональных данных</h4>
-                <p>Шаблон согласия: перечень данных, цели обработки, срок действия и порядок отзыва.</p>
-                <div class="license-doc-actions">
-                  <a class="license-doc-primary" href="docs/soglasie-pd.pdf" target="_blank" rel="noopener">Скачать PDF</a>
-                  <a href="docs/soglasie-pd.html" target="_blank" rel="noopener">Открыть HTML</a>
-                </div>
+          <div class="doc-body">
+            <div class="doc-parties">
+              <div class="doc-party">
+                <small>Владелец сайта</small>
+                <strong>ООО «У нас обед»</strong>
+                <p>Сайт: https://usnayed-site.pages.dev<br>
+                   Адрес: Производственная ул., 8, Батайск, Ростовская область<br>
+                   E-mail: kolibri831@yandex.ru<br>
+                   Телефон: 8 (918) 564-72-12</p>
               </div>
-            </article>
-          </div>
-        </section>
-
-        <section class="privacy-card" id="d3">
-          <span class="privacy-num">03</span>
-          <h3>Договор на доставку обедов для организаций</h3>
-          <p>Шаблон договора для юридических лиц: предмет, порядок заказов, оплата, доставка и ответственность сторон.</p>
-          <div class="license-docs-grid">
-            <article class="license-doc-card">
-              <span class="license-doc-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><path d="M4 20h16M6 16 16 6l2.5 2.5L8.5 18.5H6Z"/><path d="M14.5 7.5 16.5 9.5"/></svg>
-              </span>
-              <div class="license-doc-body">
-                <span class="license-doc-kicker">№ 05/2026 · 30.12.2026</span>
-                <h4>Договор на доставку обедов для организаций</h4>
-                <p>Шаблон договора: заказы, оплата по счёту, доставка в Ростов-на-Дону, Аксай и Батайск.</p>
-                <div class="license-doc-actions">
-                  <a class="license-doc-primary" href="docs/dogovor-postavki.pdf" target="_blank" rel="noopener">Скачать PDF</a>
-                  <a href="docs/dogovor-postavki.html" target="_blank" rel="noopener">Открыть HTML</a>
-                </div>
+              <div class="doc-party">
+                <small>Пользователь</small>
+                <strong>Посетитель сайта</strong>
+                <p>Любое лицо, просматривающее страницы сайта, оформляющее заказ или использующее личный кабинет.</p>
               </div>
-            </article>
-          </div>
-        </section>
+            </div>
 
-        <section class="privacy-card" id="d4">
-          <span class="privacy-num">04</span>
-          <h3>Разрешения и лицензии</h3>
-          <p>Документы, подтверждающие права на использование шрифтов и материалов сайта. Их можно открыть в браузере или скачать в PDF, распечатать, подписать и хранить вместе с договором.</p>
+            <section class="doc-section">
+              <h3>1. Общие положения</h3>
+              <p>Настоящие Условия пользования (далее — Условия) определяют порядок использования сайта «У нас обед» (далее — Сайт) и его сервисов: меню, корзины, оформления заказа, личного кабинета и отзывов.</p>
+              <p>Начиная пользоваться Сайтом, Пользователь подтверждает согласие с Условиями. Если Пользователь не согласен с ними, ему следует прекратить использование Сайта.</p>
+            </section>
 
-          <div class="license-docs-grid">
-            <article class="license-doc-card">
-              <span class="license-doc-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h4"/></svg>
-              </span>
-              <div class="license-doc-body">
-                <span class="license-doc-kicker">№ 01/2026 · 29.12.2026</span>
-                <h4>Разрешение на использование шрифтов MEOWK</h4>
-                <p>Разрешение правообладателя MEOWK на использование гарнитур Meowk Hand, Neat, Clean, Friendly, Gothic и Trebuchet на сайте «У нас обед».</p>
-                <div class="license-doc-actions">
-                  <a class="license-doc-primary" href="docs/razreshenie-shifty-meowk.pdf" target="_blank" rel="noopener">Скачать PDF</a>
-                  <a href="docs/razreshenie-shifty-meowk.html" target="_blank" rel="noopener">Открыть HTML</a>
-                </div>
-              </div>
-            </article>
+            <section class="doc-section">
+              <h3>2. Назначение Сайта</h3>
+              <p>Сайт знакомит с меню, условиями доставки и способами оплаты, а также позволяет оформить заказ обедов в офисы Ростова-на-Дону, Аксая и Батайска.</p>
+              <p>Состав блюд, вес и цены могут меняться. Актуальную информацию уточняйте при подтверждении заказа или по телефону.</p>
+            </section>
 
-            <article class="license-doc-card">
-              <span class="license-doc-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.5"/><path d="m5 17 5-4.5 3.5 3 2.5-2 3 3.5"/></svg>
-              </span>
-              <div class="license-doc-body">
-                <span class="license-doc-kicker">№ 02/2026 · 29.12.2026</span>
-                <h4>Разрешение на использование материалов сайта</h4>
-                <p>Фотографии блюд и интерьера, тексты, иллюстрации и оформление сайта «У нас обед».</p>
-                <div class="license-doc-actions">
-                  <a class="license-doc-primary" href="docs/razreshenie-materialy.pdf" target="_blank" rel="noopener">Скачать PDF</a>
-                  <a href="docs/razreshenie-materialy.html" target="_blank" rel="noopener">Открыть HTML</a>
-                </div>
-              </div>
-            </article>
+            <section class="doc-section">
+              <h3>3. Регистрация и личный кабинет</h3>
+              <p>Для оформления заказа и просмотра истории Пользователь может зарегистрироваться. Пользователь обязуется указывать достоверные данные и отвечать за сохранность своего пароля.</p>
+              <p>Администрация вправе ограничить доступ к личному кабинету при нарушении Условий или законодательства Российской Федерации.</p>
+            </section>
 
-            <article class="license-doc-card">
-              <span class="license-doc-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><path d="M5 4h14v16H5z"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4.5"/></svg>
-              </span>
-              <div class="license-doc-body">
-                <span class="license-doc-kicker">Редакция · 29.12.2026</span>
-                <h4>Реестр лицензий и сторонних компонентов</h4>
-                <p>Сводный перечень шрифтов, библиотек, графики и внешних сервисов, которые используются на сайте.</p>
-                <div class="license-doc-actions">
-                  <a class="license-doc-primary" href="docs/reestr-licenziy.pdf" target="_blank" rel="noopener">Скачать PDF</a>
-                  <a href="docs/reestr-licenziy.html" target="_blank" rel="noopener">Открыть HTML</a>
-                </div>
-              </div>
-            </article>
+            <section class="doc-section">
+              <h3>4. Оформление и оплата заказа</h3>
+              <p>Заказ оформляется через Сайт или по телефону. Отправка формы на Сайте не является окончательным подтверждением заказа: менеджер связывается с Пользователем для уточнения состава, адреса, времени доставки и способа оплаты.</p>
+              <p>Оплата производится наличными курьеру, переводом на карту Сбербанк или безналичным расчётом по счёту для юридических лиц. Приём заказов — до 13:30 на следующий день и до 8:30 день в день; предварительный заказ по согласованному меню — за 3 дня.</p>
+            </section>
+
+            <section class="doc-section">
+              <h3>5. Отзывы и пользовательские материалы</h3>
+              <p>Отзывы публикуются после проверки модератором. Не допускаются оскорбления, недостоверные сведения, реклама, спам и материалы, нарушающие законодательство Российской Федерации.</p>
+              <p>Пользователь отвечает за содержание размещённых им отзывов.</p>
+            </section>
+
+            <section class="doc-section">
+              <h3>6. Интеллектуальная собственность</h3>
+              <p>Тексты, фотографии, графика и оформление Сайта принадлежат владельцу Сайта или используются с разрешения правообладателей. Использование шрифтов и материалов регулируется разделом «Документы».</p>
+            </section>
+
+            <section class="doc-section">
+              <h3>7. Ответственность</h3>
+              <p>Сайт предоставляется «как есть». Мы стремимся поддерживать его бесперебойную работу, но не гарантируем отсутствие технических перерывов и ошибок.</p>
+              <p>Владелец Сайта не несёт ответственности за возможные убытки от использования Сайта, кроме случаев, предусмотренных законодательством Российской Федерации.</p>
+            </section>
+
+            <section class="doc-section">
+              <h3>8. Персональные данные</h3>
+              <p>Персональные данные Пользователей обрабатываются в соответствии с Политикой конфиденциальности и Политикой использования cookie, размещёнными на Сайте.</p>
+            </section>
+
+            <section class="doc-section">
+              <h3>9. Изменение Условий</h3>
+              <p>Владелец Сайта вправе изменять Условия. Новая редакция публикуется на этой странице и действует с момента публикации.</p>
+            </section>
+
+            <section class="doc-section">
+              <h3>10. Контакты</h3>
+              <p>ООО «У нас обед», Производственная ул., 8, Батайск, Ростовская область.<br>
+                 Телефоны: 8 (918) 564-72-12, 8 (863) 311-32-12. E-mail: kolibri831@yandex.ru.</p>
+            </section>
           </div>
 
-          <p class="license-docs-note">Перед подписанием проверьте реквизиты сторон и укажите дату. Электронные версии документов размещены по ссылкам выше.</p>
-        </section>
+          <p class="doc-foot">Документ размещён на сайте «У нас обед» · usnayed-site.pages.dev · kolibri831@yandex.ru</p>
+        </article>
 
-        <section class="privacy-card" id="d5">
-          <span class="privacy-num">05</span>
-          <h3>Политики сайта</h3>
-          <p>На сайте также размещены <a href="privacy.html">Политика конфиденциальности</a> (какие персональные данные собираются и как они защищаются) и <a href="cookies.html">Политика использования cookie</a> (что хранится в браузере).</p>
-          <p>Подробное описание шрифтов, фотографий и сторонних сервисов — на странице <a href="licenses.html">Лицензии и правовая информация</a>.</p>
-        </section>
+        <article class="doc-view" id="soglasie" data-doc="soglasie" aria-hidden="true">
+          <header class="doc-view-head">
+            <div class="doc-view-meta">
+              <span class="doc-view-kicker">Документ № 04/2026 · 30 декабря 2026 г.</span>
+              <h2 class="doc-view-title">Согласие на обработку персональных данных</h2>
+              <p class="doc-view-sub">Шаблон для подписания · сайт «У нас обед»</p>
+            </div>
+            <div class="doc-view-actions">
+              <a class="doc-pdf-btn" href="docs/soglasie-pd.pdf" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v5h5"/><path d="M9 14h6M9 17h4"/></svg>
+                Открыть в PDF
+              </a>
+              <button class="doc-print-btn" type="button" data-doc-print>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V4h10v5"/><rect x="5" y="9" width="14" height="7" rx="2"/><path d="M7 16h10v4H7z"/></svg>
+                Печать
+              </button>
+            </div>
+          </header>
 
-        <section class="privacy-card" id="d6">
-          <span class="privacy-num">06</span>
-          <h3>Контакты</h3>
-          <p>По вопросам документов, лицензий, шрифтов и материалов: <a href="mailto:kolibri831@yandex.ru">kolibri831@yandex.ru</a>, телефон <a href="tel:+79185647212">8 (918) 564-72-12</a>.</p>
-          <p>ООО «У нас обед», Производственная ул., 8, Батайск, Ростовская область.</p>
-        </section>
+          <div class="doc-body">
+            <div class="doc-parties">
+              <div class="doc-party">
+                <small>Субъект персональных данных</small>
+                <strong>Пользователь сайта</strong>
+                <p>ФИО: ______________________________<br>
+                   Телефон: __________________________<br>
+                   E-mail: ___________________________</p>
+              </div>
+              <div class="doc-party">
+                <small>Оператор</small>
+                <strong>ООО «У нас обед»</strong>
+                <p>Сайт: https://usnayed-site.pages.dev<br>
+                   Адрес: Производственная ул., 8, Батайск, Ростовская область<br>
+                   E-mail: kolibri831@yandex.ru</p>
+              </div>
+            </div>
+
+            <section class="doc-section">
+              <h3>1. Общие положения</h3>
+              <p>В соответствии с Федеральным законом от 27.07.2006 № 152-ФЗ «О персональных данных» пользователь сайта (далее — Субъект) даёт согласие ООО «У нас обед» (далее — Оператор) на обработку персональных данных, указанных при оформлении заказа, регистрации или обращении через сайт usnayed-site.pages.dev.</p>
+            </section>
+
+            <section class="doc-section">
+              <h3>2. Перечень персональных данных</h3>
+              <ul>
+                <li>фамилия, имя;</li>
+                <li>контактный телефон;</li>
+                <li>адрес электронной почты;</li>
+                <li>город и адрес доставки;</li>
+                <li>наименование организации, ИНН, КПП и контактное лицо — для заказов юридических лиц;</li>
+                <li>сведения о заказах и комментарии к ним.</li>
+              </ul>
+            </section>
+
+            <section class="doc-section">
+              <h3>3. Цели обработки</h3>
+              <p>Оформление, доставка и оплата заказов; обратная связь по заказу; ведение учёта заказов; улучшение работы сервиса; при отдельном согласии — информирование об акциях и новинках меню.</p>
+            </section>
+
+            <section class="doc-section">
+              <h3>4. Действия с персональными данными</h3>
+              <p>Субъект даёт согласие на сбор, запись, систематизацию, накопление, хранение, уточнение (обновление, изменение), извлечение, использование, обезличивание, блокирование, удаление и уничтожение персональных данных с использованием средств автоматизации и без них.</p>
+            </section>
+
+            <section class="doc-section">
+              <h3>5. Срок действия и порядок отзыва</h3>
+              <p>Согласие действует с момента его подписания до достижения целей обработки или до его отзыва. Согласие может быть отозвано письменным обращением на адрес электронной почты kolibri831@yandex.ru или по почтовому адресу Оператора.</p>
+              <p>После отзыва Оператор прекращает обработку и уничтожает персональные данные в срок, не превышающий 30 дней, за исключением данных, хранение которых требуется по законодательству Российской Федерации.</p>
+            </section>
+
+            <section class="doc-section">
+              <h3>6. Подтверждение</h3>
+              <p>Субъект подтверждает, что действует от своего имени, указанные данные являются достоверными и даны добровольно.</p>
+            </section>
+
+            <div class="doc-signatures">
+              <div class="doc-sign">
+                <strong>Субъект персональных данных</strong>
+                <div class="doc-sign-line"><span>ФИО</span><i></i></div>
+                <div class="doc-sign-line"><span>Подпись</span><i></i></div>
+                <div class="doc-sign-line"><span>Дата</span><i></i></div>
+              </div>
+              <div class="doc-sign">
+                <strong>Оператор — ООО «У нас обед»</strong>
+                <div class="doc-sign-line"><span>Подпись</span><i></i></div>
+                <div class="doc-sign-line"><span>Дата</span><i></i></div>
+              </div>
+            </div>
+          </div>
+
+          <p class="doc-foot">Документ размещён на сайте «У нас обед» · usnayed-site.pages.dev · kolibri831@yandex.ru</p>
+        </article>
+
+        <article class="doc-view" id="dogovor" data-doc="dogovor" aria-hidden="true">
+          <header class="doc-view-head">
+            <div class="doc-view-meta">
+              <span class="doc-view-kicker">Документ № 05/2026 · 30 декабря 2026 г.</span>
+              <h2 class="doc-view-title">Договор на доставку обедов для организаций</h2>
+              <p class="doc-view-sub">Шаблон · сайт «У нас обед»</p>
+            </div>
+            <div class="doc-view-actions">
+              <a class="doc-pdf-btn" href="docs/dogovor-postavki.pdf" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v5h5"/><path d="M9 14h6M9 17h4"/></svg>
+                Открыть в PDF
+              </a>
+              <button class="doc-print-btn" type="button" data-doc-print>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V4h10v5"/><rect x="5" y="9" width="14" height="7" rx="2"/><path d="M7 16h10v4H7z"/></svg>
+                Печать
+              </button>
+            </div>
+          </header>
+
+          <div class="doc-body">
+            <div class="doc-parties">
+              <div class="doc-party">
+                <small>Исполнитель</small>
+                <strong>ООО «У нас обед»</strong>
+                <p>Сайт: https://usnayed-site.pages.dev<br>
+                   Адрес: Производственная ул., 8, Батайск, Ростовская область<br>
+                   Телефон: 8 (918) 564-72-12 · kolibri831@yandex.ru</p>
+              </div>
+              <div class="doc-party">
+                <small>Заказчик</small>
+                <strong>__________________________</strong>
+                <p>Наименование организации: ____________________<br>
+                   ИНН / КПП: ____________________<br>
+                   Адрес: ____________________<br>
+                   Контактное лицо, телефон: ____________________</p>
+              </div>
+            </div>
+
+            <section class="doc-section">
+              <h3>1. Предмет договора</h3>
+              <p>Исполнитель обязуется по заявкам Заказчика готовить и доставлять комплексные обеды и завтраки в офис Заказчика, а Заказчик — принимать и оплачивать их в порядке и на условиях настоящего договора.</p>
+            </section>
+
+            <section class="doc-section">
+              <h3>2. Порядок заказов</h3>
+              <p>Заявки подаются через сайт, по телефону или в личном кабинете юридического лица. Приём заказов — до 13:30 на следующий день и до 8:30 день в день; предварительный заказ по согласованному меню — за 3 дня.</p>
+              <p>Состав меню, количество порций, адрес и время доставки согласуются сторонами в заявке.</p>
+            </section>
+
+            <section class="doc-section">
+              <h3>3. Стоимость и порядок оплаты</h3>
+              <p>Стоимость определяется по действующему меню Исполнителя и указывается в счёте. Оплата производится безналичным перечислением по счёту; иные способы согласуются сторонами. Доставка бесплатна при заказе от 5 обедов.</p>
+            </section>
+
+            <section class="doc-section">
+              <h3>4. Доставка</h3>
+              <p>Доставка осуществляется в Ростов-на-Дону, Аксай и Батайск в рабочие дни с 8:30 до 15:00.</p>
+            </section>
+
+            <section class="doc-section">
+              <h3>5. Права и обязанности сторон</h3>
+              <ul>
+                <li>Исполнитель обязуется готовить продукцию и доставлять её в согласованное время.</li>
+                <li>Заказчик обязуется своевременно подтверждать заявки и оплачивать заказы.</li>
+                <li>Стороны вправе согласовывать изменение меню, количества порций и графика доставки.</li>
+              </ul>
+            </section>
+
+            <section class="doc-section">
+              <h3>6. Ответственность сторон</h3>
+              <p>Стороны несут ответственность за неисполнение или ненадлежащее исполнение обязательств в соответствии с законодательством Российской Федерации.</p>
+            </section>
+
+            <section class="doc-section">
+              <h3>7. Срок действия и изменение условий</h3>
+              <p>Договор вступает в силу с момента подписания и действует до «____» ________________ 20____ г. Если ни одна из сторон не заявит о прекращении не позднее чем за 10 календарных дней до окончания срока, договор продлевается на тот же срок.</p>
+            </section>
+
+            <div class="doc-signatures">
+              <div class="doc-sign">
+                <strong>Исполнитель — ООО «У нас обед»</strong>
+                <div class="doc-sign-line"><span>Подпись</span><i></i></div>
+                <div class="doc-sign-line"><span>Дата</span><i></i></div>
+              </div>
+              <div class="doc-sign">
+                <strong>Заказчик</strong>
+                <div class="doc-sign-line"><span>Подпись</span><i></i></div>
+                <div class="doc-sign-line"><span>Дата</span><i></i></div>
+              </div>
+            </div>
+
+            <p class="doc-note"><strong>Шаблон.</strong> Перед подписанием заполните реквизиты сторон, укажите сроки и согласуйте условия. Документ носит информационный характер.</p>
+          </div>
+
+          <p class="doc-foot">Документ размещён на сайте «У нас обед» · usnayed-site.pages.dev · kolibri831@yandex.ru</p>
+        </article>
+
+        <article class="doc-view" id="shifty" data-doc="shifty" aria-hidden="true">
+          <header class="doc-view-head">
+            <div class="doc-view-meta">
+              <span class="doc-view-kicker">Документ № 01/2026 · 29 декабря 2026 г.</span>
+              <h2 class="doc-view-title">Разрешение на использование шрифтов</h2>
+              <p class="doc-view-sub">MEOWK · meowk.pages.dev</p>
+            </div>
+            <div class="doc-view-actions">
+              <a class="doc-pdf-btn" href="docs/razreshenie-shifty-meowk.pdf" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v5h5"/><path d="M9 14h6M9 17h4"/></svg>
+                Открыть в PDF
+              </a>
+              <button class="doc-print-btn" type="button" data-doc-print>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V4h10v5"/><rect x="5" y="9" width="14" height="7" rx="2"/><path d="M7 16h10v4H7z"/></svg>
+                Печать
+              </button>
+            </div>
+          </header>
+
+          <div class="doc-body">
+            <div class="doc-parties">
+              <div class="doc-party">
+                <small>Правообладатель</small>
+                <strong>MEOWK</strong>
+                <p>Сайт: https://meowk.pages.dev<br>
+                   E-mail: kolibri831@yandex.ru<br>
+                   Подпись: ____________________</p>
+              </div>
+              <div class="doc-party">
+                <small>Пользователь</small>
+                <strong>ООО «У нас обед»</strong>
+                <p>Сайт: https://usnayed-site.pages.dev<br>
+                   Адрес: Производственная ул., 8, Батайск, Ростовская область<br>
+                   Подпись: ____________________</p>
+              </div>
+            </div>
+
+            <section class="doc-section">
+              <h3>1. Предмет разрешения</h3>
+              <p>Правообладатель предоставляет Пользователю неисключительное право использовать следующие шрифтовые гарнитуры:</p>
+              <ul class="doc-list">
+                <li>Meowk Hand</li>
+                <li>Meowk Neat</li>
+                <li>Meowk Clean</li>
+                <li>Meowk Friendly</li>
+                <li>Meowk Gothic</li>
+                <li>Meowk Trebuchet</li>
+              </ul>
+            </section>
+
+            <section class="doc-section">
+              <h3>2. Способы и цели использования</h3>
+              <p>Шрифты могут использоваться для оформления сайта «У нас обед» (<a href="https://usnayed-site.pages.dev/">usnayed-site.pages.dev</a>), его заголовков, интерфейса, меню, карточек товаров и графических материалов, связанных с сайтом.</p>
+              <p>Допускается подключение шрифтов через <code>@font-face</code>, размещение файлов шрифтов внутри файлового хранилища сайта и отображение текста в браузере посетителя.</p>
+            </section>
+
+            <section class="doc-section">
+              <h3>3. Условия использования</h3>
+              <ul>
+                <li>Территория использования: сайт доступен в сети Интернет без ограничения территории.</li>
+                <li>Срок действия разрешения: бессрочно.</li>
+                <li>Вознаграждение: не взимается.</li>
+                <li>Правообладатель сохраняет за собой исключительное право на шрифты и их исходные файлы.</li>
+                <li>Пользователь не вправе продавать, публиковать отдельно от сайта или иным образом передавать файлы шрифтов третьим лицам.</li>
+                <li>Пользователь сохраняет указание правообладателя на странице «Лицензии и правовая информация».</li>
+              </ul>
+            </section>
+
+            <section class="doc-section">
+              <h3>4. Подтверждение согласия</h3>
+              <p>Настоящее разрешение подтверждает согласие Правообладателя на использование шрифтов на сайте «У нас обед». Разрешение составлено в двух экземплярах, имеющих одинаковую силу, по одному для каждой стороны.</p>
+            </section>
+
+            <div class="doc-signatures">
+              <div class="doc-sign">
+                <strong>Правообладатель — MEOWK</strong>
+                <div class="doc-sign-line"><span>Подпись</span><i></i></div>
+                <div class="doc-sign-line"><span>Дата</span><i></i></div>
+              </div>
+              <div class="doc-sign">
+                <strong>Пользователь — ООО «У нас обед»</strong>
+                <div class="doc-sign-line"><span>Подпись</span><i></i></div>
+                <div class="doc-sign-line"><span>Дата</span><i></i></div>
+              </div>
+            </div>
+          </div>
+
+          <p class="doc-foot">Документ размещён на сайте «У нас обед» · usnayed-site.pages.dev · kolibri831@yandex.ru</p>
+        </article>
+
+        <article class="doc-view" id="materialy" data-doc="materialy" aria-hidden="true">
+          <header class="doc-view-head">
+            <div class="doc-view-meta">
+              <span class="doc-view-kicker">Документ № 02/2026 · 29 декабря 2026 г.</span>
+              <h2 class="doc-view-title">Разрешение на использование фотографий, текстов и оформления сайта</h2>
+              <p class="doc-view-sub">Материалы сайта «У нас обед»</p>
+            </div>
+            <div class="doc-view-actions">
+              <a class="doc-pdf-btn" href="docs/razreshenie-materialy.pdf" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v5h5"/><path d="M9 14h6M9 17h4"/></svg>
+                Открыть в PDF
+              </a>
+              <button class="doc-print-btn" type="button" data-doc-print>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V4h10v5"/><rect x="5" y="9" width="14" height="7" rx="2"/><path d="M7 16h10v4H7z"/></svg>
+                Печать
+              </button>
+            </div>
+          </header>
+
+          <div class="doc-body">
+            <div class="doc-parties">
+              <div class="doc-party">
+                <small>Правообладатель материалов</small>
+                <strong>MEOWK / владелец сайта «У нас обед»</strong>
+                <p>Сайт: https://meowk.pages.dev<br>
+                   E-mail: kolibri831@yandex.ru<br>
+                   Подпись: ____________________</p>
+              </div>
+              <div class="doc-party">
+                <small>Пользователь</small>
+                <strong>ООО «У нас обед»</strong>
+                <p>Сайт: https://usnayed-site.pages.dev<br>
+                   Адрес: Производственная ул., 8, Батайск, Ростовская область<br>
+                   Подпись: ____________________</p>
+              </div>
+            </div>
+
+            <section class="doc-section">
+              <h3>1. Предмет разрешения</h3>
+              <p>Правообладатель разрешает Пользователю использовать на сайте «У нас обед» и в связанных с ним рекламных и информационных материалах следующие объекты:</p>
+              <ul>
+                <li>фотографии блюд, интерьера и производственных помещений, размещённые на сайте «У нас обед»;</li>
+                <li>тексты описаний блюд, разделов меню, доставки и страниц сайта;</li>
+                <li>графическое оформление сайта, иллюстрации, иконки и элементы фирменного стиля, созданные для сайта «У нас обед»;</li>
+                <li>иные материалы, размещённые на сайте «У нас обед» и созданные Правообладателем или по его заказу.</li>
+              </ul>
+            </section>
+
+            <section class="doc-section">
+              <h3>2. Условия использования</h3>
+              <ul>
+                <li>Территория: сайт доступен в сети Интернет без ограничения территории.</li>
+                <li>Срок: бессрочно.</li>
+                <li>Вознаграждение: не взимается.</li>
+                <li>Пользователь вправе использовать материалы только в объёме, необходимом для работы и продвижения сайта «У нас обед».</li>
+                <li>Материалы третьих лиц используются на условиях их собственных лицензий, указанных в разделе «Сторонние сервисы» на странице лицензий.</li>
+                <li>Правообладатель сохраняет за собой исключительные права на материалы и вправе отозвать разрешение при нарушении условий его использования.</li>
+              </ul>
+            </section>
+
+            <section class="doc-section">
+              <h3>3. Подтверждение согласия</h3>
+              <p>Настоящее разрешение подтверждает согласие Правообладателя на использование перечисленных материалов на сайте «У нас обед». Документ составлен в двух экземплярах, имеющих одинаковую силу.</p>
+            </section>
+
+            <div class="doc-signatures">
+              <div class="doc-sign">
+                <strong>Правообладатель — MEOWK / владелец сайта</strong>
+                <div class="doc-sign-line"><span>Подпись</span><i></i></div>
+                <div class="doc-sign-line"><span>Дата</span><i></i></div>
+              </div>
+              <div class="doc-sign">
+                <strong>Пользователь — ООО «У нас обед»</strong>
+                <div class="doc-sign-line"><span>Подпись</span><i></i></div>
+                <div class="doc-sign-line"><span>Дата</span><i></i></div>
+              </div>
+            </div>
+          </div>
+
+          <p class="doc-foot">Документ размещён на сайте «У нас обед» · usnayed-site.pages.dev · kolibri831@yandex.ru</p>
+        </article>
+
+        <article class="doc-view" id="reestr" data-doc="reestr" aria-hidden="true">
+          <header class="doc-view-head">
+            <div class="doc-view-meta">
+              <span class="doc-view-kicker">Редакция от 29 декабря 2026 г.</span>
+              <h2 class="doc-view-title">Реестр лицензий и сторонних компонентов</h2>
+              <p class="doc-view-sub">Сайт «У нас обед» · usnayed-site.pages.dev</p>
+            </div>
+            <div class="doc-view-actions">
+              <a class="doc-pdf-btn" href="docs/reestr-licenziy.pdf" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v5h5"/><path d="M9 14h6M9 17h4"/></svg>
+                Открыть в PDF
+              </a>
+              <button class="doc-print-btn" type="button" data-doc-print>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V4h10v5"/><rect x="5" y="9" width="14" height="7" rx="2"/><path d="M7 16h10v4H7z"/></svg>
+                Печать
+              </button>
+            </div>
+          </header>
+
+          <div class="doc-body">
+            <section class="doc-section">
+              <h3>1. Шрифты</h3>
+              <table class="doc-table">
+                <thead><tr><th>Компонент</th><th>Правообладатель / источник</th><th>Условия</th></tr></thead>
+                <tbody>
+                  <tr><td>Meowk Hand, Meowk Neat, Meowk Clean, Meowk Friendly, Meowk Gothic, Meowk Trebuchet</td><td>MEOWK — meowk.pages.dev</td><td>Разрешение правообладателя (документ № 01/2026)</td></tr>
+                  <tr><td>Manrope, Space Grotesk, Golos Text, Prata</td><td>Google Fonts</td><td>SIL Open Font License</td></tr>
+                </tbody>
+              </table>
+            </section>
+
+            <section class="doc-section">
+              <h3>2. Библиотеки и графика</h3>
+              <table class="doc-table">
+                <thead><tr><th>Компонент</th><th>Источник</th><th>Лицензия / примечание</th></tr></thead>
+                <tbody>
+                  <tr><td>Three.js</td><td>threejs.org, файлы в <code>js/vendor/</code></td><td>MIT</td></tr>
+                  <tr><td>HDRI studio_small_09</td><td>Poly Haven, файл в <code>assets/hdri/</code></td><td>CC0</td></tr>
+                  <tr><td>3D-модели и текстуры сцены сборки обеда</td><td>Созданы процедурно средствами Three.js</td><td>Для сайта «У нас обед»</td></tr>
+                </tbody>
+              </table>
+            </section>
+
+            <section class="doc-section">
+              <h3>3. Внешние сервисы</h3>
+              <table class="doc-table">
+                <thead><tr><th>Сервис</th><th>Где используется</th><th>Условия</th></tr></thead>
+                <tbody>
+                  <tr><td>Яндекс Карты</td><td>Раздел контактов</td><td>Правила сервиса Яндекс Карт</td></tr>
+                  <tr><td>Google OAuth</td><td>Вход в личном кабинете</td><td>Правила Google</td></tr>
+                  <tr><td>Логотипы «Яндекс Еда» и Delivery Club</td><td>Блок доставки</td><td>Правила соответствующих сервисов</td></tr>
+                </tbody>
+              </table>
+            </section>
+
+            <section class="doc-section">
+              <h3>4. Материалы сайта</h3>
+              <p>Фотографии блюд, интерьера и производственных помещений, тексты, графика и оформление сайта используются на основании разрешения правообладателя (документ № 02/2026). Если вы считаете, что какой-либо материал опубликован без согласия, напишите нам — мы проверим и уберём его.</p>
+            </section>
+
+            <p class="doc-note"><strong>Реестр носит информационный характер.</strong> Для сторонних компонентов применяются условия их собственных лицензий; актуальные версии лицензий доступны на сайтах правообладателей.</p>
+          </div>
+
+          <p class="doc-foot">Сайт «У нас обед» · usnayed-site.pages.dev · kolibri831@yandex.ru · 8 (918) 564-72-12</p>
+        </article>
       </div>
     </div>
   </main>

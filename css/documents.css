@@ -1,0 +1,744 @@
+/* ==========================================================================
+   Единая страница «Документы»:
+   слева — колонка со списком документов, справа — письменная версия
+   выбранного документа с кнопкой «Открыть в PDF».
+   ========================================================================== */
+
+.docs-page {
+  padding-bottom: 90px;
+}
+
+.docs-app {
+  --docs-radius: 26px;
+  display: grid;
+  grid-template-columns: 292px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+  max-width: 1120px;
+  margin: 42px auto 0;
+  scroll-margin-top: 110px;
+}
+
+/* --------------------------------------------------------------------------
+   Колонка документов
+   -------------------------------------------------------------------------- */
+
+.docs-side {
+  position: sticky;
+  top: 104px;
+  display: grid;
+  gap: 14px;
+  padding: 18px 14px 14px;
+  border: 1px solid var(--line, rgba(248, 241, 229, .12));
+  border-radius: var(--docs-radius);
+  background: var(--at-surface-glass, linear-gradient(165deg, rgba(36, 28, 22, .92), rgba(20, 16, 12, .96)));
+  box-shadow: var(--shadow-sm, 0 14px 34px rgba(0, 0, 0, .38));
+}
+
+.docs-side-title {
+  margin: 0 8px;
+  color: var(--at-gold, #E7B766);
+  font-family: var(--font-sans, var(--at-sans, system-ui, sans-serif));
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+}
+
+.docs-list {
+  display: grid;
+  gap: 4px;
+}
+
+.docs-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 10px;
+  border: 1px solid transparent;
+  border-radius: 15px;
+  color: var(--ink-2, #CDBEA9);
+  text-decoration: none;
+  transition: background .25s ease, border-color .25s ease, color .25s ease, transform .25s ease;
+}
+
+.docs-item-num {
+  flex: none;
+  min-width: 22px;
+  padding-top: 2px;
+  color: var(--at-gold, #E7B766);
+  font-family: var(--font-sans, var(--at-sans, system-ui, sans-serif));
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  opacity: .78;
+}
+
+.docs-item-body {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.docs-item-title {
+  font-family: var(--font-sans, var(--at-sans, system-ui, sans-serif));
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.docs-item-meta {
+  color: var(--muted, #97866F);
+  font-family: var(--font-sans, var(--at-sans, system-ui, sans-serif));
+  font-size: 10.5px;
+  letter-spacing: .04em;
+}
+
+.docs-item:hover {
+  color: var(--ink, #F8F1E5);
+  background: color-mix(in srgb, var(--accent, #E58A4E) 9%, transparent);
+  border-color: color-mix(in srgb, var(--accent, #E58A4E) 26%, transparent);
+}
+
+.docs-item.is-active {
+  color: var(--ink, #F8F1E5);
+  background: linear-gradient(135deg,
+    color-mix(in srgb, var(--accent, #E58A4E) 20%, transparent),
+    color-mix(in srgb, var(--at-gold, #E7B766) 8%, transparent));
+  border-color: color-mix(in srgb, var(--accent, #E58A4E) 48%, transparent);
+  box-shadow: inset 3px 0 0 var(--accent, #E58A4E);
+}
+
+.docs-item.is-active .docs-item-num {
+  color: var(--accent-2, #F7B677);
+  opacity: 1;
+}
+
+.docs-item:focus-visible {
+  outline: 2px solid var(--at-gold, #E7B766);
+  outline-offset: 2px;
+}
+
+.docs-side-foot {
+  display: grid;
+  gap: 2px;
+  padding: 12px 8px 0;
+  border-top: 1px solid var(--line, rgba(248, 241, 229, .12));
+}
+
+.docs-side-link,
+.docs-back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  color: var(--muted, #97866F);
+  font-family: var(--font-sans, var(--at-sans, system-ui, sans-serif));
+  font-size: 12px;
+  text-decoration: none;
+  transition: color .2s ease;
+}
+
+.docs-side-link:hover,
+.docs-back:hover {
+  color: var(--at-gold-2, #F3D49B);
+}
+
+.docs-side-link:focus-visible,
+.docs-back:focus-visible {
+  outline: 2px solid var(--at-gold, #E7B766);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.docs-back {
+  font-weight: 600;
+}
+
+/* --------------------------------------------------------------------------
+   Область документа
+   -------------------------------------------------------------------------- */
+
+.docs-main {
+  min-width: 0;
+}
+
+.doc-view {
+  padding: clamp(20px, 3vw, 34px);
+  border: 1px solid var(--line, rgba(248, 241, 229, .12));
+  border-radius: var(--docs-radius);
+  background: var(--at-surface-glass, linear-gradient(165deg, rgba(36, 28, 22, .92), rgba(20, 16, 12, .96)));
+  box-shadow: var(--shadow-sm, 0 14px 34px rgba(0, 0, 0, .38));
+  scroll-margin-top: 110px;
+}
+
+/* Без JS показываем все документы подряд; с JS — только выбранный */
+.docs-app.is-ready .doc-view {
+  display: none;
+}
+
+.docs-app.is-ready .doc-view.is-active {
+  display: block;
+}
+
+.doc-view-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px 20px;
+  padding-bottom: 18px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid var(--line, rgba(248, 241, 229, .12));
+}
+
+.doc-view-meta {
+  min-width: 0;
+}
+
+.doc-view-kicker {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--at-gold, #E7B766);
+  font-family: var(--font-sans, var(--at-sans, system-ui, sans-serif));
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+
+.doc-view-title {
+  margin: 0 0 8px;
+  color: var(--ink, #F8F1E5);
+  font-family: var(--at-serif, 'Prata', Georgia, serif);
+  font-size: clamp(24px, 2.6vw, 32px);
+  font-weight: 400;
+  line-height: 1.16;
+  letter-spacing: -.01em;
+  text-wrap: balance;
+}
+
+.doc-view-sub {
+  margin: 0;
+  color: var(--muted, #97866F);
+  font-family: var(--font-sans, var(--at-sans, system-ui, sans-serif));
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.doc-view-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.doc-pdf-btn,
+.doc-print-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-family: var(--font-sans, var(--at-sans, system-ui, sans-serif));
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: .01em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform .2s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease, color .2s ease;
+}
+
+.doc-pdf-btn svg,
+.doc-print-btn svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.doc-pdf-btn {
+  background: linear-gradient(135deg, var(--at-gold-2, #F3D49B), var(--accent, #E58A4E));
+  color: #1C120B;
+  box-shadow: 0 12px 26px color-mix(in srgb, var(--accent, #E58A4E) 26%, transparent);
+}
+
+.doc-pdf-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 32px color-mix(in srgb, var(--accent, #E58A4E) 34%, transparent);
+}
+
+html[data-theme="light"] .doc-pdf-btn {
+  color: #FFF8EC;
+}
+
+.doc-print-btn {
+  border-color: var(--line-strong, rgba(248, 241, 229, .22));
+  background: transparent;
+  color: var(--ink-2, #CDBEA9);
+}
+
+.doc-print-btn:hover {
+  color: var(--ink, #F8F1E5);
+  border-color: color-mix(in srgb, var(--accent, #E58A4E) 55%, transparent);
+  background: color-mix(in srgb, var(--accent, #E58A4E) 9%, transparent);
+}
+
+.doc-pdf-btn:focus-visible,
+.doc-print-btn:focus-visible {
+  outline: 2px solid var(--at-gold, #E7B766);
+  outline-offset: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   Текст документа
+   -------------------------------------------------------------------------- */
+
+.doc-body {
+  color: var(--ink-2, #CDBEA9);
+}
+
+.doc-body > p,
+.doc-section p {
+  margin: 0 0 12px;
+  color: var(--ink-2, #CDBEA9);
+  font-size: 14.5px;
+  line-height: 1.75;
+}
+
+.doc-body > p:last-child {
+  margin-bottom: 0;
+}
+
+.doc-parties {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0 0 22px;
+}
+
+.doc-party {
+  padding: 14px 16px;
+  border: 1px solid var(--line, rgba(248, 241, 229, .12));
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--field, #13100D) 70%, transparent);
+}
+
+.doc-party small {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--at-gold, #E7B766);
+  font-family: var(--font-sans, var(--at-sans, system-ui, sans-serif));
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.doc-party strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--ink, #F8F1E5);
+  font-family: var(--at-serif, 'Prata', Georgia, serif);
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.doc-party p {
+  margin: 0;
+  color: var(--ink-2, #CDBEA9);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.doc-section {
+  margin: 0 0 20px;
+}
+
+.doc-section:last-child {
+  margin-bottom: 0;
+}
+
+.doc-section h3 {
+  margin: 0 0 8px;
+  color: var(--ink, #F8F1E5);
+  font-family: var(--at-serif, 'Prata', Georgia, serif);
+  font-size: clamp(18px, 1.6vw, 21px);
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+.doc-section ul,
+.doc-section ol {
+  margin: 6px 0 12px;
+  padding-left: 20px;
+  color: var(--ink-2, #CDBEA9);
+}
+
+.doc-section li {
+  margin-bottom: 6px;
+  font-size: 14.5px;
+  line-height: 1.65;
+}
+
+.doc-section li::marker {
+  color: var(--accent, #E58A4E);
+}
+
+.doc-section a {
+  color: var(--at-gold-2, #F3D49B);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--at-gold, #E7B766) 55%, transparent);
+  text-underline-offset: 3px;
+}
+
+.doc-section a:hover {
+  color: var(--accent-2, #F7B677);
+}
+
+.doc-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 18px;
+  margin: 4px 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ink-2, #CDBEA9);
+}
+
+.doc-list li {
+  position: relative;
+  margin: 0;
+  padding-left: 16px;
+}
+
+.doc-list li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: .68em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent, #E58A4E);
+}
+
+.doc-table {
+  width: 100%;
+  margin: 8px 0 14px;
+  border-collapse: collapse;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.doc-table th,
+.doc-table td {
+  padding: 9px 11px;
+  border: 1px solid var(--line, rgba(248, 241, 229, .12));
+  color: var(--ink-2, #CDBEA9);
+  text-align: left;
+  vertical-align: top;
+}
+
+.doc-table th {
+  color: var(--at-gold, #E7B766);
+  background: color-mix(in srgb, var(--field, #13100D) 60%, transparent);
+  font-family: var(--font-sans, var(--at-sans, system-ui, sans-serif));
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.doc-table code,
+.doc-section code {
+  padding: 1px 5px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--field, #13100D) 80%, transparent);
+  color: var(--at-gold-2, #F3D49B);
+  font-size: 12px;
+}
+
+.doc-signatures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 26px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line, rgba(248, 241, 229, .12));
+}
+
+.doc-sign {
+  color: var(--ink-2, #CDBEA9);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.doc-sign strong {
+  display: block;
+  margin-bottom: 12px;
+  color: var(--ink, #F8F1E5);
+  font-family: var(--font-sans, var(--at-sans, system-ui, sans-serif));
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.doc-sign-line {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  margin-bottom: 9px;
+  color: var(--muted, #97866F);
+}
+
+.doc-sign-line span {
+  flex: none;
+}
+
+.doc-sign-line i {
+  flex: 1;
+  height: 1px;
+  background: var(--line-strong, rgba(248, 241, 229, .22));
+}
+
+.doc-note {
+  margin: 18px 0 0;
+  padding: 12px 15px;
+  border: 1px solid var(--line, rgba(248, 241, 229, .12));
+  border-left: 2px solid var(--accent, #E58A4E);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--field, #13100D) 70%, transparent);
+  color: var(--ink-2, #CDBEA9);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.doc-note strong {
+  color: var(--accent-2, #F7B677);
+}
+
+.doc-foot {
+  margin: 22px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--line, rgba(248, 241, 229, .12));
+  color: var(--muted, #97866F);
+  font-size: 11.5px;
+  line-height: 1.55;
+}
+
+/* --------------------------------------------------------------------------
+   Адаптив
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 980px) {
+  .docs-app {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    margin-top: 30px;
+  }
+
+  .docs-side {
+    position: static;
+    padding: 14px;
+    border-radius: 22px;
+  }
+}
+
+@media (max-width: 760px) {
+  .docs-app {
+    margin-top: 22px;
+    gap: 12px;
+  }
+
+  .docs-side {
+    gap: 8px;
+    padding: 10px 10px 6px;
+    border-radius: 20px;
+  }
+
+  .docs-side-title {
+    margin: 2px 6px 4px;
+    font-size: 9.5px;
+  }
+
+  /* На телефоне список документов — компактная прокручиваемая строка */
+  .docs-list {
+    display: flex;
+    gap: 8px;
+    padding: 2px 2px 6px;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .docs-list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .docs-item {
+    flex: 0 0 auto;
+    max-width: 250px;
+    gap: 7px;
+    padding: 9px 12px;
+    border-radius: 14px;
+    scroll-snap-align: start;
+  }
+
+  .docs-item-title {
+    overflow: hidden;
+    font-size: 12.5px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .docs-item-meta {
+    display: none;
+  }
+
+  .docs-item.is-active {
+    box-shadow: inset 0 -2px 0 var(--accent, #E58A4E);
+  }
+
+  .docs-side-foot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 14px;
+    padding: 8px 6px 2px;
+  }
+
+  .docs-side-link,
+  .docs-back {
+    min-height: 28px;
+    font-size: 11.5px;
+  }
+
+  .doc-view {
+    padding: 18px 16px;
+    border-radius: 20px;
+  }
+
+  .doc-view-head {
+    gap: 12px;
+    margin-bottom: 16px;
+    padding-bottom: 14px;
+  }
+
+  .doc-view-actions {
+    width: 100%;
+  }
+
+  .doc-pdf-btn,
+  .doc-print-btn {
+    flex: 1 1 auto;
+    min-height: 46px;
+  }
+
+  .doc-parties,
+  .doc-signatures {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .doc-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .doc-body > p,
+  .doc-section p,
+  .doc-section li {
+    font-size: 14px;
+  }
+
+  .doc-table {
+    display: block;
+    overflow-x: auto;
+  }
+
+  .doc-table th,
+  .doc-table td {
+    min-width: 120px;
+  }
+
+  .doc-foot {
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .docs-item,
+  .doc-pdf-btn,
+  .doc-print-btn,
+  .docs-side-link,
+  .docs-back {
+    transition: none;
+  }
+}
+
+/* Печать: печатаем только открытый документ */
+@media print {
+  .site-header,
+  .site-footer,
+  .docs-side,
+  .doc-view-actions,
+  .ft-glow,
+  .ambient {
+    display: none !important;
+  }
+
+  .docs-app {
+    display: block;
+    max-width: none;
+    margin: 0;
+  }
+
+  .docs-app.is-ready .doc-view {
+    display: none !important;
+  }
+
+  .docs-app.is-ready .doc-view.is-active {
+    display: block !important;
+  }
+
+  .doc-view {
+    padding: 0;
+    border: 0;
+    background: #fff;
+    box-shadow: none;
+  }
+
+  .doc-view-title,
+  .doc-view-kicker,
+  .doc-section h3,
+  .doc-party strong,
+  .doc-party small,
+  .doc-sign strong,
+  .doc-body > p,
+  .doc-section p,
+  .doc-section li,
+  .doc-party p,
+  .doc-table th,
+  .doc-table td,
+  .doc-list,
+  .doc-sign,
+  .doc-note,
+  .doc-foot {
+    color: #111 !important;
+  }
+
+  .doc-party,
+  .doc-note,
+  .doc-table th {
+    background: #fff !important;
+  }
+
+  .doc-table th,
+  .doc-table td {
+    border-color: #999;
+  }
+}
