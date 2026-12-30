@@ -497,3 +497,67 @@
     transition: none;
   }
 }
+
+/* --------------------------------------------------------------------------
+   Мобильные устройства: 3D-модель не показывается и не загружается.
+   Шаги превращаются в аккуратные карточки-инструкцию.
+   -------------------------------------------------------------------------- */
+@media (max-width: 760px) {
+  .cook3d__inner {
+    display: block;
+  }
+
+  .cook3d__stage {
+    display: none !important;
+  }
+
+  .cook3d__list {
+    display: grid;
+    gap: 12px;
+    margin-top: 18px;
+    padding-bottom: 0;
+  }
+
+  .cook3d__step {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding: 16px 16px 16px 18px;
+    border: 1px solid var(--line);
+    border-left: 2px solid var(--accent);
+    border-radius: 18px;
+    background: var(--surface);
+    opacity: 1;
+    transform: none;
+  }
+
+  .cook3d__step::before {
+    display: none;
+  }
+
+  .cook3d__num {
+    margin-bottom: 8px;
+  }
+
+  .cook3d__step h3 {
+    font-size: 22px;
+  }
+
+  .cook3d__step p {
+    font-size: 14.5px;
+  }
+
+  .cook3d__step .cook3d__meta {
+    margin-top: 14px;
+    padding-top: 0;
+  }
+
+  .cook3d__points {
+    margin-top: 10px;
+  }
+
+  .cook3d__cta {
+    align-self: flex-start;
+    margin-top: 14px;
+  }
+}

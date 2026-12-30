@@ -8,6 +8,8 @@
   const T = window.THREE;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let reduce = reduceMotion.matches;
+  // На сенсорных устройствах (планшеты) снижаем нагрузку: меньше пикселей и теней
+  const isTouch = window.matchMedia('(hover: none), (pointer: coarse)').matches;
 
   let renderer;
   try {
@@ -520,7 +522,8 @@
   const keyLight = new T.DirectionalLight(0xffe7cc, 0.85);
   keyLight.position.set(5.2, 9.5, 6.5);
   keyLight.castShadow = true;
-  keyLight.shadow.mapSize.set(2048, 2048);
+  const shadowSize = isTouch ? 1024 : 2048;
+  keyLight.shadow.mapSize.set(shadowSize, shadowSize);
   keyLight.shadow.camera.near = 1;
   keyLight.shadow.camera.far = 28;
   keyLight.shadow.camera.left = -7;
@@ -1065,7 +1068,7 @@ const bread = makeBreadSlice();
     const w = canvas.clientWidth;
     const h = canvas.clientHeight;
     if (!w || !h) return;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.8));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isTouch ? 1.4 : 1.8));
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();

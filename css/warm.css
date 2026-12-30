@@ -2332,7 +2332,7 @@ span.flatpickr-weekday {
   }
 }
 
-@media (max-width: 940px) {
+@media (max-width: 1100px) {
   .site-header {
     padding: 10px 16px;
     border-radius: 24px;

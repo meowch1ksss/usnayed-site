@@ -807,3 +807,16 @@ html[data-theme="light"] .page-shell .product-card:hover {
     border-radius: 18px;
   }
 }
+@media (max-width: 760px) {
+  .page-shell .favorite-button {
+    top: 8px;
+    right: 8px;
+    width: 40px;
+    height: 40px;
+  }
+
+  .page-shell .favorite-button svg {
+    width: 18px;
+    height: 18px;
+  }
+}
