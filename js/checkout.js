@@ -476,7 +476,12 @@ document.addEventListener('DOMContentLoaded', () => {
         body: JSON.stringify(orderData)
       });
 
-      if (!response.ok) throw new Error('Ошибка сервера');
+      if (!response.ok) {
+        const serverError = await response.json().catch(() => ({}));
+        const err = new Error(serverError.message || 'Ошибка сервера');
+        err.serverMessage = serverError.message || '';
+        throw err;
+      }
 
       if (window.showToast) window.showToast('Заказ успешно оформлен! Спасибо!', 'success');
       Store.clearCart();
@@ -489,7 +494,7 @@ document.addEventListener('DOMContentLoaded', () => {
       setTimeout(() => { window.location.href = 'index.html'; }, 1500);
     } catch (error) {
       console.error(error);
-      if (window.showToast) window.showToast('Не удалось отправить заказ. Проверьте интернет.', 'error');
+      if (window.showToast) window.showToast(error.serverMessage || 'Не удалось отправить заказ. Проверьте интернет.', 'error');
       generateCheckoutCaptcha();
       submitBtn.innerHTML = originalText;
       submitBtn.disabled = false;

@@ -45,7 +45,7 @@
   <script src="js/store.js"></script>
   <script src="js/site.js?v=4" defer></script>
   <script src="js/doc-redirect.js?v=1" defer></script>
-  <script src="js/profile.js?v=3" defer></script>
+  <script src="js/profile.js?v=4" defer></script>
   <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="css/warm.css">
   <script src="js/prefs.js"></script>
@@ -119,6 +119,18 @@
           </div>
           <button type="submit" class="button button-primary" style="width: 100%; margin-top: 10px;">Войти</button>
         </form>
+        <p class="auth-switch"><a href="#" id="showForgot">Забыли пароль?</a></p>
+
+        <form id="forgotForm" class="hidden" onsubmit="event.preventDefault();">
+          <p class="auth-lead">Укажите e-mail аккаунта — пришлём ссылку для сброса пароля. Ссылка действует 30 минут.</p>
+          <div class="input-group">
+            <label for="forgotEmail">E-mail</label>
+            <input type="email" id="forgotEmail" autocomplete="email" required placeholder="mail@example.com">
+          </div>
+          <button type="submit" class="button button-primary" style="width: 100%; margin-top: 10px;">Отправить ссылку</button>
+          <p class="auth-switch"><a href="#" id="showLoginFromForgot">← Вернуться ко входу</a></p>
+        </form>
+
         <p class="auth-switch">Нет аккаунта? <a href="#" id="showRegister">Зарегистрироваться</a></p>
 
       </div>
@@ -134,7 +146,7 @@
           </div>
           <div class="input-group"><label>Логин</label><input type="text" id="regLogin" required minlength="3"></div>
           <div class="input-group"><label>E-mail *</label><input type="email" id="regEmail" required></div>
-          <div class="input-group"><label>Пароль *</label><input type="password" id="regPassword" required minlength="6"></div>
+          <div class="input-group"><label>Пароль *</label><input type="password" id="regPassword" required minlength="8" placeholder="Минимум 8 символов"></div>
           <div class="input-group"><label>Подтверждение *</label><input type="password" id="regPasswordConfirm" required></div>
 
           <div class="input-group">

@@ -169,15 +169,18 @@ document.addEventListener('DOMContentLoaded', () => {
       tabContent.innerHTML = clearBtnHTML + orders.map(o => {
         const isJur = (o.payerType || o.payer_type || '').includes('Юр');
 
+        const deliveryMethod = o.deliveryMethod || o.delivery_method;
+        const paymentMethod = o.paymentMethod || o.payment_method;
+
         let deliveryText = 'Курьером';
-        if (o.deliveryMethod === 'pickup') deliveryText = 'Самовывоз';
+        if (deliveryMethod === 'pickup') deliveryText = 'Самовывоз';
 
         let paymentText = 'Наличные';
         if (isJur) {
           paymentText = 'Банковский перевод';
         } else {
-          if (o.paymentMethod === 'sber') paymentText = 'Сбербанк (перевод)';
-          if (o.paymentMethod === 'bank') paymentText = 'Банковский перевод';
+          if (paymentMethod === 'sber') paymentText = 'Сбербанк (перевод)';
+          if (paymentMethod === 'bank') paymentText = 'Банковский перевод';
         }
 
         let cData = {};
@@ -562,8 +565,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   document.getElementById('adminLogoutBtn').addEventListener('click', () => {
-    Store.clearUser();
-    Store.clearToken();
+    Store.logout();
     window.location.reload();
   });
 

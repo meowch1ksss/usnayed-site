@@ -15,6 +15,16 @@ document.addEventListener('DOMContentLoaded', () => {
   const adminLink = document.getElementById('adminLink');
   const showRegisterBtn = document.getElementById('showRegister');
   const showLoginBtn = document.getElementById('showLogin');
+  const showForgotBtn = document.getElementById('showForgot');
+  const showLoginFromForgotBtn = document.getElementById('showLoginFromForgot');
+  const forgotForm = document.getElementById('forgotForm');
+  const forgotEmailInput = document.getElementById('forgotEmail');
+
+  const PASSWORD_MIN = 8;
+
+  function hideForgot() {
+    if (forgotForm) forgotForm.classList.add('hidden');
+  }
 
   if (showRegisterBtn) {
     showRegisterBtn.addEventListener('click', (e) => {
@@ -35,6 +45,22 @@ document.addEventListener('DOMContentLoaded', () => {
       userProfile.classList.add('hidden');
       generateCaptcha('login');
       if (loginCaptchaInput) loginCaptchaInput.value = '';
+    });
+  }
+
+  if (showForgotBtn && forgotForm) {
+    showForgotBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      forgotForm.classList.remove('hidden');
+      forgotForm.reset();
+      if (forgotEmailInput) forgotEmailInput.focus();
+    });
+  }
+
+  if (showLoginFromForgotBtn && forgotForm) {
+    showLoginFromForgotBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      hideForgot();
     });
   }
 
@@ -189,6 +215,10 @@ document.addEventListener('DOMContentLoaded', () => {
         showToast('Ошибка: вы не авторизованы', 'error');
         return;
       }
+      if (newPassword && newPassword.length < PASSWORD_MIN) {
+        showToast('Пароль должен быть минимум 8 символов', 'error');
+        return;
+      }
 
       const submitBtn = updateForm.querySelector('button[type="submit"]');
       const originalText = submitBtn.textContent;
@@ -246,7 +276,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const captchaInput = document.getElementById('regCaptcha').value.trim().toUpperCase();
 
       if (password !== passwordConfirm) return showToast('Пароли не совпадают', 'error');
-      if (password.length < 6) return showToast('Пароль должен быть минимум 6 символов', 'error');
+      if (password.length < PASSWORD_MIN) return showToast('Пароль должен быть минимум 8 символов', 'error');
 
       if (captchaInput !== captchaCodes.register) {
         showToast('Неверный код с картинки', 'error');
@@ -348,11 +378,43 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  if (forgotForm) {
+    forgotForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = forgotEmailInput ? forgotEmailInput.value.trim() : '';
+      if (!email) return;
+      const submitBtn = forgotForm.querySelector('button[type="submit"]');
+      const originalText = submitBtn.textContent;
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Отправка...';
+      try {
+        const res = await fetch(APP_CONFIG.API.passwordForgot, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          showToast(data.message || 'Не удалось отправить запрос', 'error');
+          return;
+        }
+        showToast(data.message || 'Если такой e-mail зарегистрирован, мы отправим ссылку для сброса пароля.', 'success');
+        forgotForm.reset();
+        hideForgot();
+      } catch (err) {
+        console.error(err);
+        showToast('Ошибка соединения с сервером', 'error');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalText;
+      }
+    });
+  }
+
   if (logoutBtn) {
     logoutBtn.addEventListener('click', async () => {
       currentUser = null;
-      Store.clearUser();
-      Store.clearToken();
+      Store.logout();
 
       showToast('Вы вышли из аккаунта', 'success');
       updateUI();

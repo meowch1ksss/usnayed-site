@@ -150,6 +150,22 @@
   const setToken = (t) => localStorage.setItem(KEYS.token, t);
   const clearToken = () => localStorage.removeItem(KEYS.token);
 
+  // Отзывает сессию на сервере (хеш токена удаляется из D1), затем чистит локальное хранилище.
+  function logout() {
+    const token = getToken();
+    const base = window.APP_CONFIG?.API?.logout;
+    if (token && base) {
+      fetch(base, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+        body: '{}',
+        keepalive: true,
+      }).catch(() => {});
+    }
+    clearToken();
+    clearUser();
+  }
+
   const getOrgProfile = () => read(KEYS.orgProfile, null);
   const saveOrgProfile = (profile) => write(KEYS.orgProfile, profile || {});
   const clearOrgProfile = () => localStorage.removeItem(KEYS.orgProfile);
@@ -195,7 +211,7 @@
     updateBadges,
     getOrders, saveOrders, clearOrders,
     getUser, setUser, clearUser, getUsers, saveUsers,
-    getToken, setToken, clearToken,
+    getToken, setToken, clearToken, logout,
     getOrgProfile, saveOrgProfile, clearOrgProfile,
     apiFetch,
   };
