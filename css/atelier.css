@@ -45,6 +45,12 @@ html[data-theme="dark"] {
   --at-serif: 'Prata', 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
   --at-sans: 'Golos Text', 'Manrope', system-ui, sans-serif;
   --at-ease: cubic-bezier(.2, .7, .2, 1);
+  /* тёплый серый: серая нота в палитре сайта */
+  --grey-surface: #1B1816;
+  --grey-surface-2: #262220;
+  --grey-text: #B9B0A4;
+  --grey-text-soft: #9E958A;
+  --grey-border: rgba(185, 176, 164, .16);
   color-scheme: dark;
 }
 
@@ -73,6 +79,12 @@ html[data-theme="light"] {
   --at-glow: rgba(194, 86, 46, .1);
   --at-surface-glass: linear-gradient(165deg, rgba(255, 252, 246, .96), rgba(252, 245, 234, .98));
   --at-card-border: rgba(92, 62, 38, .12);
+  /* тёплый серый для светлой темы */
+  --grey-surface: #F3EFE8;
+  --grey-surface-2: #EAE4DA;
+  --grey-text: #5F574D;
+  --grey-text-soft: #7E7568;
+  --grey-border: rgba(95, 87, 77, .16);
   color-scheme: light;
 }
 
@@ -4343,4 +4355,146 @@ html[data-theme="light"] .search-dropdown {
   line-height: 1.12;
   letter-spacing: -.02em;
   text-wrap: balance;
+}
+
+/* --------------------------------------------------------------------------
+   Тёплый серый — серая нота в палитре сайта
+   -------------------------------------------------------------------------- */
+
+body::before {
+  background:
+    radial-gradient(1100px 620px at 80% -14%, rgba(229, 138, 78, .16), transparent 64%),
+    radial-gradient(820px 560px at 8% 78%, rgba(185, 176, 164, .07), transparent 64%),
+    radial-gradient(900px 600px at -12% 22%, rgba(169, 184, 126, .07), transparent 62%),
+    radial-gradient(900px 540px at 50% 108%, rgba(229, 138, 78, .07), transparent 64%),
+    var(--paper);
+}
+
+html[data-theme="light"] body::before {
+  background:
+    radial-gradient(1100px 640px at 80% -14%, #FBEBDB, transparent 64%),
+    radial-gradient(840px 560px at 8% 78%, #EFEBE3, transparent 64%),
+    radial-gradient(880px 560px at -10% 20%, #F6EFE0, transparent 62%),
+    radial-gradient(900px 520px at 50% 108%, #F6EADB, transparent 64%),
+    var(--paper);
+}
+
+.section-pill,
+.eyebrow {
+  border-color: var(--grey-border);
+  background: linear-gradient(180deg,
+    color-mix(in srgb, var(--surface) 88%, var(--grey-surface)),
+    color-mix(in srgb, var(--surface) 68%, var(--grey-surface-2)));
+}
+
+.site-header {
+  border-color: var(--grey-border);
+  background: color-mix(in srgb, var(--grey-surface) 84%, transparent);
+}
+
+html[data-theme="light"] .site-header {
+  background: color-mix(in srgb, var(--grey-surface) 86%, transparent);
+}
+
+/* Подвал остаётся тёмным в обеих темах — серая нота задана литералами */
+.site-footer {
+  background:
+    radial-gradient(900px 380px at 10% 0%, rgba(229, 138, 78, .12), transparent 62%),
+    linear-gradient(180deg, #1B1816, #111010);
+}
+
+.site-footer .ft-tagline,
+.site-footer .ft-hours,
+.site-footer .ft-address,
+.site-footer .ft-policy,
+.site-footer .ft-cookie,
+.site-footer .ft-license {
+  color: #A1988D;
+}
+
+.site-footer .ft-col a {
+  color: #C1B8AC;
+}
+
+.site-footer .ft-copy,
+.site-footer .ft-area {
+  color: rgba(161, 152, 141, .72);
+}
+
+.site-footer .ft-bottom {
+  border-top-color: rgba(185, 176, 164, .16);
+}
+
+.site-footer .ft-up {
+  color: #C1B8AC;
+  background: rgba(38, 34, 32, .82);
+  border-color: rgba(185, 176, 164, .16);
+}
+
+.site-footer .email-picker-trigger {
+  background: rgba(38, 34, 32, .82);
+  border-color: rgba(185, 176, 164, .16);
+}
+
+/* --------------------------------------------------------------------------
+   Подчёркивание слов-ссылок в подвале:
+   появляется слева направо, уходит от левого края к правому
+   -------------------------------------------------------------------------- */
+
+.site-footer .ft-col a,
+.site-footer .ft-policy,
+.site-footer .ft-cookie,
+.site-footer .ft-license {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 2px;
+  border-bottom: 0;
+  text-decoration: none;
+  transition: color .25s var(--at-ease);
+}
+
+.site-footer .ft-col a::after,
+.site-footer .ft-policy::after,
+.site-footer .ft-cookie::after,
+.site-footer .ft-license::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  border-radius: 1px;
+  background: currentColor;
+  opacity: .9;
+  pointer-events: none;
+  transform: scaleX(0);
+  /* в покое линия «втягивается» справа налево: правый край на месте, левый уходит вправо */
+  transform-origin: right center;
+  transition: transform .38s var(--at-ease);
+}
+
+.site-footer .ft-col a:hover::after,
+.site-footer .ft-col a:focus-visible::after,
+.site-footer .ft-policy:hover::after,
+.site-footer .ft-policy:focus-visible::after,
+.site-footer .ft-cookie:hover::after,
+.site-footer .ft-cookie:focus-visible::after,
+.site-footer .ft-license:hover::after,
+.site-footer .ft-license:focus-visible::after {
+  transform: scaleX(1);
+  /* при наведении линия растёт слева направо */
+  transform-origin: left center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-footer .ft-col a,
+  .site-footer .ft-policy,
+  .site-footer .ft-cookie,
+  .site-footer .ft-license,
+  .site-footer .ft-col a::after,
+  .site-footer .ft-policy::after,
+  .site-footer .ft-cookie::after,
+  .site-footer .ft-license::after {
+    transition: none;
+  }
 }
